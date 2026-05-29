@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurona Health — Consumer App Wireframe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#22826E;--orange:#E8512D;--navy:#1A1A2E;--grey:#F5F5F5;--border:#e0e0e0}
+body{font-family:Arial,sans-serif;background:#f0f0f0;display:flex;justify-content:center;padding:2rem 0;min-height:100vh}
+.phone{width:375px;height:780px;background:#fff;border-radius:40px;border:8px solid #222;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,0.18)}
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;overflow:hidden}
+.screen.active{display:flex}
+.status-bar{background:var(--navy);color:#fff;font-size:11px;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.nav-bar{background:#fff;border-top:0.5px solid var(--border);padding:8px 0 4px;display:flex;justify-content:space-around;flex-shrink:0}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#888;cursor:pointer;padding:2px 8px}
+.nav-item.active{color:var(--green)}
+.nav-item i{font-size:20px}
+.scroll-content{flex:1;overflow-y:auto}
+.header{background:var(--navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.header h2{font-size:16px;font-weight:500}
+.btn-primary{background:var(--green);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
+.btn-orange{background:var(--orange);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
+.btn-outline{background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
+.card{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.pill-green{background:#e1f5ee;color:#0f6e56}
+.pill-orange{background:#faece7;color:#993c1d}
+.pill-amber{background:#faeeda;color:#854f0b}
+input[type=text],input[type=tel]{width:100%;border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;margin-top:6px;outline:none}
+input:focus{border-color:var(--green)}
+select{width:100%;border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;margin-top:6px;background:#fff}
+.section-title{font-size:12px;color:#888;font-weight:500;letter-spacing:0.5px;margin-bottom:8px;text-transform:uppercase}
+.sos-btn{width:110px;height:110px;border-radius:55px;background:var(--orange);border:none;color:#fff;font-size:18px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0 auto}
+.sos-btn i{font-size:32px}
+.nora-bubble{background:var(--grey);border-radius:16px;border-top-left-radius:4px;padding:12px 14px;font-size:14px;color:#333;max-width:85%;margin-bottom:12px;line-height:1.5}
+.nora-response{background:var(--green);border-radius:16px;border-top-right-radius:4px;padding:12px 14px;font-size:14px;color:#fff;max-width:85%;margin-bottom:12px;margin-left:auto;line-height:1.5}
+.option-btn{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:13px;font-size:14px;width:100%;cursor:pointer;margin-bottom:8px;text-align:left;color:#333}
+.metric-row{display:flex;gap:8px;margin-bottom:8px}
+.metric-card{flex:1;background:var(--grey);border-radius:12px;padding:12px;text-align:center}
+.metric-val{font-size:22px;font-weight:500;color:var(--navy)}
+.metric-label{font-size:11px;color:#888;margin-top:2px}
+.progress-bar{height:6px;background:#eee;border-radius:3px;margin-top:4px}
+.progress-fill{height:6px;background:var(--green);border-radius:3px}
+.tag{background:var(--grey);border-radius:8px;padding:4px 10px;font-size:12px;color:#555;display:inline-block;margin:2px}
+.family-member{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.avatar{width:36px;height:36px;border-radius:18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.module-card{background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.module-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dispatch-status{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:13px}
+.status-dot{width:10px;height:10px;border-radius:5px;flex-shrink:0}
+.map-placeholder{background:#e8f4f1;border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;color:#0f6e56;flex-direction:column;gap:6px;border:0.5px solid #9fd5c4}
+.back-btn{position:absolute;bottom:80px;left:16px;width:40px;height:40px;border-radius:20px;background:var(--navy);border:none;color:#fff;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+.back-btn.visible{display:flex}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+<button class="back-btn" id="global-back" onclick="goBack()" aria-label="go back">
+  <i class="ti ti-arrow-left" aria-hidden="true"></i>
+</button>
+
+<!-- SCREEN: Welcome -->
+<div class="screen active" id="s-welcome">
+  <div style="background:var(--navy);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center">
+    <div style="width:72px;height:72px;background:var(--green);border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
+      <i class="ti ti-ambulance" style="font-size:36px;color:#fff" aria-hidden="true"></i>
+    </div>
+    <h1 style="color:#fff;font-size:26px;font-weight:500;margin-bottom:12px">Neurona Health</h1>
+    <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.6;margin-bottom:8px">Emergencies are scary enough.</p>
+    <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.6;margin-bottom:32px">No confusion. No scrambling. Just help.</p>
+    <button class="btn-primary" onclick="go('s-register')">Get started</button>
+    <button class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff;margin-top:8px" onclick="go('s-register')">I already have an account</button>
+    <p style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:24px">Starting in Lagos. Building for Africa.</p>
+  </div>
+</div>
+
+<!-- SCREEN: Register -->
+<div class="screen" id="s-register">
+  <div class="status-bar"><span>9:41</span><span>Neurona</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Create account</h2></div>
+  <div class="scroll-content" style="padding:24px">
+    <p style="font-size:13px;color:#888;margin-bottom:20px">Enter your Nigerian phone number to get started.</p>
+    <label style="font-size:13px;color:#555;font-weight:500">Full name</label>
+    <input type="text" placeholder="e.g. Amara Okonkwo">
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:16px;display:block">Phone number</label>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <div style="background:var(--grey);border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;white-space:nowrap">🇳🇬 +234</div>
+      <input type="tel" placeholder="0801 234 5678" style="margin-top:0">
+    </div>
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:16px;display:block">City</label>
+    <select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option></select>
+    <button class="btn-primary" onclick="go('s-profile-setup')" style="margin-top:24px">Send verification code</button>
+    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:12px">NDPR compliant. Your data is protected.</p>
+  </div>
+</div>
+
+<!-- SCREEN: Emergency Profile Setup -->
+<div class="screen" id="s-profile-setup">
+  <div class="status-bar"><span>9:41</span><span>Neurona</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Emergency profile</h2></div>
+  <div class="scroll-content" style="padding:20px">
+    <div style="background:#e1f5ee;border-radius:12px;padding:12px;margin-bottom:16px;font-size:13px;color:#0f6e56"><i class="ti ti-info-circle" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>This information helps our dispatchers act fast in an emergency.</div>
+    <label style="font-size:13px;color:#555;font-weight:500">Blood group</label>
+    <select><option>Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>O+</option><option>O-</option></select>
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Genotype</label>
+    <select><option>Select genotype</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option></select>
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Known conditions</label>
+    <div style="margin-top:6px"><span class="tag">Hypertension</span><span class="tag">Diabetes</span><span class="tag">Asthma</span><span class="tag">Sickle cell</span><span class="tag">+ Add</span></div>
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Allergies</label>
+    <input type="text" placeholder="e.g. Penicillin, peanuts">
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Emergency contact 1</label>
+    <input type="text" placeholder="Name and phone number">
+    <label style="font-size:13px;color:#555;font-weight:500;margin-top:10px;display:block">Emergency contact 2</label>
+    <input type="text" placeholder="Name and phone number">
+    <button class="btn-primary" onclick="go('s-home')" style="margin-top:20px">Save and continue</button>
+  </div>
+</div>
+
+<!-- SCREEN: Home -->
+<div class="screen" id="s-home">
+  <div class="status-bar"><span>9:41</span><span>Lagos</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="scroll-content">
+    <div style="background:var(--navy);padding:16px 16px 24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div><p style="color:rgba(255,255,255,0.6);font-size:12px">Good morning</p><p style="color:#fff;font-size:18px;font-weight:500">Amara</p></div>
+        <div style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="go('s-profile')"><i class="ti ti-user" style="color:#fff;font-size:18px" aria-hidden="true"></i></div>
+      </div>
+      <button class="sos-btn" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-label="SOS"></i><span style="font-size:14px;font-weight:500">SOS</span></button>
+      <p style="color:rgba(255,255,255,0.5);font-size:11px;text-align:center;margin-top:8px">Tap in an emergency</p>
+    </div>
+    <div style="display:flex;border-bottom:0.5px solid var(--border)">
+      <div style="flex:1;padding:12px;text-align:center;border-right:0.5px solid var(--border);cursor:pointer" onclick="go('s-dispatch')"><i class="ti ti-ambulance" style="font-size:22px;color:var(--orange)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Request</p></div>
+      <div style="flex:1;padding:12px;text-align:center;border-right:0.5px solid var(--border);cursor:pointer"><i class="ti ti-phone" style="font-size:22px;color:var(--green)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Helpline</p></div>
+      <div style="flex:1;padding:12px;text-align:center;cursor:pointer" onclick="go('s-family')"><i class="ti ti-users" style="font-size:22px;color:var(--navy)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Family</p></div>
+    </div>
+    <div style="padding:16px">
+      <div class="card" onclick="go('s-health')" style="cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><p style="font-size:13px;font-weight:500;color:var(--navy)">Health summary</p><span class="pill pill-green">Normal</span></div>
+        <div class="metric-row"><div class="metric-card"><div class="metric-val">118/76</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val">5.4</div><div class="metric-label">Blood sugar</div></div></div>
+        <p style="font-size:11px;color:#aaa;margin-top:4px">Last logged: today, 7:30am</p>
+      </div>
+      <div class="card" onclick="go('s-family')" style="cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><p style="font-size:13px;font-weight:500;color:var(--navy)">Family monitoring</p><i class="ti ti-arrow-right" style="color:#aaa" aria-hidden="true"></i></div>
+        <div class="family-member" style="border:none;padding:0"><div class="avatar">MO</div><div style="flex:1"><p style="font-size:13px;font-weight:500">Mama (Okonkwo)</p><p style="font-size:11px;color:#888">BP: 132/84 · Elevated</p></div><span class="pill pill-amber">Check</span></div>
+      </div>
+      <div class="card" onclick="go('s-trivia')" style="cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><p style="font-size:13px;font-weight:500;color:var(--navy)">Daily trivia</p><p style="font-size:11px;color:#888;margin-top:2px">Keep your streak going</p></div><div style="text-align:center"><div style="font-size:28px">🔥</div><p style="font-size:12px;font-weight:500;color:var(--orange)">7 days</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-item active" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
+    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
+    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
+    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- SCREEN: SOS Choice -->
+<div class="screen" id="s-sos-choice">
+  <div style="background:var(--navy);flex:1;display:flex;flex-direction:column;padding:24px">
+    <p style="color:#fff;font-size:17px;font-weight:500;margin-bottom:8px">What do you need?</p>
+    <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:24px">Tell us what's happening and we'll help you right away.</p>
+    <div style="display:flex;gap:12px;margin-bottom:16px">
+      <button style="background:rgba(232,81,45,0.1);border:1.5px solid var(--orange);border-radius:16px;padding:20px;cursor:pointer;text-align:center;flex:1" onclick="go('s-nora-start')">
+        <i class="ti ti-robot" style="font-size:28px;color:var(--orange);display:block;margin-bottom:8px" aria-hidden="true"></i>
+        <p style="font-size:14px;font-weight:500;color:#fff">Talk to Nora</p>
+        <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px">AI guides you step by step</p>
+      </button>
+      <button style="background:rgba(34,130,110,0.1);border:1.5px solid var(--green);border-radius:16px;padding:20px;cursor:pointer;text-align:center;flex:1" onclick="go('s-dispatch')">
+        <i class="ti ti-ambulance" style="font-size:28px;color:var(--green);display:block;margin-bottom:8px" aria-hidden="true"></i>
+        <p style="font-size:14px;font-weight:500;color:#fff">Request ambulance</p>
+        <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px">Direct dispatch now</p>
+      </button>
+    </div>
+    <button style="background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.2);border-radius:14px;padding:16px;color:#fff;font-size:14px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px"><i class="ti ti-phone" style="font-size:22px" aria-hidden="true"></i>Call emergency line</button>
+    <p style="color:rgba(255,255,255,0.3);font-size:11px;text-align:center;margin-top:16px">A human operator is always available</p>
+  </div>
+</div>
+
+<!-- SCREEN: Nora Start -->
+<div class="screen" id="s-nora-start">
+  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">AI emergency guidance · Clinically governed</p></div>
+    <span style="background:rgba(34,130,110,0.3);color:#5dcaa5;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500">Live</span>
+  </div>
+  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
+    <div class="nora-bubble" style="margin-bottom:8px"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>Hi Amara, I'm here to help. Stay calm — I'll guide you through this.</div>
+    <div class="nora-bubble">What is happening right now? Choose the closest description.</div>
+    <div style="margin-top:8px">
+      <button class="option-btn" onclick="go('s-nora-q2')"><i class="ti ti-heart" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>Chest pain or heart problem</button>
+      <button class="option-btn"><i class="ti ti-brain" style="margin-right:8px;color:#7f77dd" aria-hidden="true"></i>Possible stroke or collapse</button>
+      <button class="option-btn"><i class="ti ti-lungs" style="margin-right:8px;color:#178add" aria-hidden="true"></i>Breathing difficulty</button>
+      <button class="option-btn"><i class="ti ti-car-crash" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>Accident or injury</button>
+      <button class="option-btn"><i class="ti ti-dots" style="margin-right:8px;color:#888" aria-hidden="true"></i>Something else</button>
+    </div>
+  </div>
+  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose. All pathways are physician-reviewed.</p></div>
+</div>
+
+<!-- SCREEN: Nora Q2 -->
+<div class="screen" id="s-nora-q2">
+  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">Cardiac pathway</p></div>
+    <div style="background:rgba(255,255,255,0.1);border-radius:20px;padding:4px 10px;font-size:12px;color:#fff">2 / 4</div>
+  </div>
+  <div style="background:#eee;height:4px;flex-shrink:0"><div style="background:var(--orange);height:4px;width:50%"></div></div>
+  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
+    <div class="nora-response">Chest pain or heart problem</div>
+    <div class="nora-bubble"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>Is the person conscious and breathing?</div>
+    <button class="option-btn" onclick="go('s-nora-q3')" style="margin-top:8px"><i class="ti ti-check" style="margin-right:8px;color:var(--green)" aria-hidden="true"></i>Yes, conscious and breathing</button>
+    <button class="option-btn" onclick="go('s-nora-cpr')"><i class="ti ti-x" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>No — unconscious or not breathing</button>
+    <button class="option-btn" onclick="go('s-nora-cpr')"><i class="ti ti-question-mark" style="margin-right:8px;color:#888" aria-hidden="true"></i>I'm not sure</button>
+  </div>
+  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose.</p></div>
+</div>
+
+<!-- SCREEN: Nora Q3 -->
+<div class="screen" id="s-nora-q3">
+  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">Cardiac pathway</p></div>
+    <div style="background:rgba(255,255,255,0.1);border-radius:20px;padding:4px 10px;font-size:12px;color:#fff">3 / 4</div>
+  </div>
+  <div style="background:#eee;height:4px;flex-shrink:0"><div style="background:var(--orange);height:4px;width:75%"></div></div>
+  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
+    <div class="nora-response">Yes, conscious and breathing</div>
+    <div class="nora-bubble"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>How would you describe the chest pain?</div>
+    <button class="option-btn" onclick="go('s-nora-dispatch')" style="margin-top:8px">Severe — crushing, squeezing pain</button>
+    <button class="option-btn" onclick="go('s-nora-dispatch')">Spreading to the arm, jaw or back</button>
+    <button class="option-btn" onclick="go('s-nora-aande')">Mild discomfort, no spreading</button>
+    <button class="option-btn" onclick="go('s-nora-aande')">Comes and goes with movement</button>
+  </div>
+  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose.</p></div>
+</div>
+
+<!-- SCREEN: Nora — Dispatch (Conscious) -->
+<div class="screen" id="s-nora-dispatch">
+  <div style="background:var(--orange);padding:20px;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><i class="ti ti-ambulance" style="font-size:28px;color:#fff" aria-hidden="true"></i><p style="color:#fff;font-size:20px;font-weight:500">Dispatch ambulance</p></div>
+    <p style="color:rgba(255,255,255,0.85);font-size:13px">An ambulance is being requested. Stay with the person.</p>
+  </div>
+  <div class="scroll-content" style="padding:16px">
+    <div style="background:#faece7;border-radius:12px;padding:14px;margin-bottom:14px;border-left:3px solid var(--orange)">
+      <p style="font-size:13px;font-weight:500;color:#993c1d;margin-bottom:10px">They are conscious — do this now:</p>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">1</div>
+        <p style="font-size:13px;color:#555;line-height:1.5">Help them sit or lie down in a comfortable position. Do not let them walk around.</p>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">2</div>
+        <p style="font-size:13px;color:#555;line-height:1.5">Loosen any tight clothing around the neck, chest, and waist.</p>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">3</div>
+        <p style="font-size:13px;color:#555;line-height:1.5">Do not give food, water, or any medication — even if they ask.</p>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">4</div>
+        <p style="font-size:13px;color:#555;line-height:1.5">Talk to them calmly. Tell them help is on the way. Do not leave them alone.</p>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">5</div>
+        <p style="font-size:13px;color:#555;line-height:1.5">Note the exact time symptoms started — tell this to the paramedic when they arrive.</p>
+      </div>
+    </div>
+    <div style="background:#fff3cd;border-radius:10px;padding:12px;margin-bottom:14px;border-left:3px solid #ba7517">
+      <p style="font-size:12px;color:#854f0b;line-height:1.5"><strong>Watch for:</strong> If they lose consciousness or stop breathing at any point, tap the button below immediately.</p>
+      <button style="background:var(--orange);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;margin-top:8px;width:100%" onclick="go('s-nora-cpr')">They have lost consciousness — start CPR guidance</button>
+    </div>
+    <div class="card" style="margin-bottom:12px"><p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Notifying emergency contacts</p><div class="family-member" style="border:none;padding:0"><div class="avatar" style="background:var(--green)">AC</div><div><p style="font-size:13px">Adaeze (Sister)</p><p style="font-size:11px;color:#888">+234 801 234 5678</p></div><span class="pill pill-green">Notified</span></div></div>
+    <button class="btn-primary" onclick="go('s-dispatch')">Confirm and track ambulance</button>
+    <button class="btn-outline" style="margin-top:8px">Call Neurona helpline</button>
+  </div>
+</div>
+
+<!-- SCREEN: Nora — CPR (Unconscious) -->
+<div class="screen" id="s-nora-cpr">
+  <div style="background:#8B0000;padding:16px;flex-shrink:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <i class="ti ti-heart-broken" style="font-size:24px;color:#fff" aria-hidden="true"></i>
+        <p style="color:#fff;font-size:18px;font-weight:500">Start CPR now</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:4px 10px;text-align:center">
+        <p style="color:#fff;font-size:10px">Ambulance</p>
+        <p style="color:#fff;font-size:14px;font-weight:500">~8 mins</p>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.85);font-size:13px">Ambulance dispatched. Follow these steps until it arrives.</p>
+  </div>
+  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
+
+    <div style="background:#fff;border:1.5px solid #8B0000;border-radius:14px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:28px;height:28px;background:#8B0000;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">1</div>
+        <p style="font-size:14px;font-weight:500;color:#8B0000">Check they are safe</p>
+      </div>
+      <p style="font-size:13px;color:#555;line-height:1.6">Shout loudly: <strong>"Are you okay?"</strong> and tap their shoulders firmly. If no response, shout for help — ask anyone nearby to come and assist.</p>
+    </div>
+
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">2</div>
+        <p style="font-size:14px;font-weight:500;color:var(--navy)">Open the airway</p>
+      </div>
+      <p style="font-size:13px;color:#555;line-height:1.6">Tilt their head back gently by placing one hand on their forehead and lifting the chin with two fingers. Look, listen, and feel for breathing for no more than 10 seconds.</p>
+      <div style="background:#faece7;border-radius:8px;padding:8px;margin-top:8px"><p style="font-size:12px;color:#993c1d;font-weight:500">If they are not breathing normally — start chest compressions immediately.</p></div>
+    </div>
+
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">3</div>
+        <p style="font-size:14px;font-weight:500;color:var(--navy)">Chest compressions</p>
+      </div>
+      <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px">Place the heel of your hand on the centre of their chest (lower half of the breastbone). Place your other hand on top and interlock your fingers. Keep your arms straight.</p>
+      <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px">Push down <strong>5–6cm hard and fast.</strong> Allow the chest to fully rise between compressions.</p>
+      <div style="background:#e1f5ee;border-radius:12px;padding:12px;text-align:center">
+        <p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px">Do 30 compressions</p>
+        <div id="cpr-counter" style="font-size:48px;font-weight:500;color:var(--green)">30</div>
+        <p style="font-size:12px;color:#888;margin-top:4px">Press to count down</p>
+        <button onclick="startCPR()" style="background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;cursor:pointer;margin-top:8px;width:100%">Start counting</button>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">4</div>
+        <p style="font-size:14px;font-weight:500;color:var(--navy)">Rescue breaths</p>
+      </div>
+      <p style="font-size:13px;color:#555;line-height:1.6">After 30 compressions — tilt the head back, pinch the nose shut, and give 2 rescue breaths. Each breath should last about 1 second and make the chest rise.</p>
+      <div style="background:#faece7;border-radius:8px;padding:8px;margin-top:8px"><p style="font-size:12px;color:#993c1d">If you are not trained in rescue breaths or uncomfortable doing them — continue chest compressions only. Compression-only CPR is still effective.</p></div>
+    </div>
+
+    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">5</div>
+        <p style="font-size:14px;font-weight:500;color:var(--navy)">Keep going</p>
+      </div>
+      <p style="font-size:13px;color:#555;line-height:1.6">Continue the cycle of 30 compressions and 2 breaths. Do not stop until the ambulance arrives, the person starts breathing normally, or you are too exhausted to continue — then ask someone else to take over.</p>
+    </div>
+
+    <div style="background:var(--navy);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center">
+      <p style="color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:4px">You are doing the right thing.</p>
+      <p style="color:#fff;font-size:14px;font-weight:500">Help is on the way. Do not stop.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:12px"><p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Emergency contacts notified</p><div class="family-member" style="border:none;padding:0"><div class="avatar" style="background:var(--green)">AC</div><div><p style="font-size:13px">Adaeze (Sister)</p><p style="font-size:11px;color:#888">+234 801 234 5678</p></div><span class="pill pill-green">Notified</span></div></div>
+    <button style="width:100%;background:#8B0000;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:500;cursor:pointer" onclick="go('s-dispatch')">Track ambulance location</button>
+    <button class="btn-outline" style="margin-top:8px">Call Neurona helpline</button>
+  </div>
+</div>
+
+<!-- SCREEN: Nora — A&E -->
+<div class="screen" id="s-nora-aande">
+  <div style="background:#ba7517;padding:20px;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><i class="ti ti-building-hospital" style="font-size:28px;color:#fff" aria-hidden="true"></i><p style="color:#fff;font-size:20px;font-weight:500">Go to A&E today</p></div>
+    <p style="color:rgba(255,255,255,0.85);font-size:14px">This needs urgent assessment. Go to the nearest A&E now.</p>
+  </div>
+  <div class="scroll-content" style="padding:16px">
+    <div class="card"><p style="font-size:13px;font-weight:500;margin-bottom:10px">Nearest A&E — Lagos</p><div style="margin-bottom:8px;padding-bottom:8px;border-bottom:0.5px solid var(--border)"><p style="font-size:13px;font-weight:500">Lagos Island General Hospital</p><p style="font-size:12px;color:#888">1.2km · Broad Street, Lagos Island</p></div><div><p style="font-size:13px;font-weight:500">LUTH Emergency</p><p style="font-size:12px;color:#888">3.4km · Idi-Araba, Surulere</p></div></div>
+    <button class="btn-primary">Get directions</button>
+    <button class="btn-outline" onclick="go('s-dispatch')" style="margin-top:8px">Request ambulance instead</button>
+  </div>
+</div>
+
+<!-- SCREEN: Dispatch -->
+<div class="screen" id="s-dispatch">
+  <div class="status-bar"><span>9:41</span><span>Request</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Request ambulance</h2></div>
+  <div class="scroll-content" style="padding:16px">
+    <div class="map-placeholder"><i class="ti ti-map-pin" style="font-size:28px" aria-hidden="true"></i><p style="font-size:13px">Lekki Phase 1, Lagos</p><p style="font-size:11px;color:#0f6e56;opacity:0.7">Tap to adjust location</p></div>
+    <div style="margin-top:16px"><p class="section-title">Location</p><input type="text" value="20 Babatunde Kuboye St, Lekki Phase 1"></div>
+    <div style="margin-top:14px"><p class="section-title">Who is this for?</p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--green);background:#e1f5ee;color:var(--green);font-size:13px;cursor:pointer">Myself</button><button style="flex:1;padding:10px;border-radius:10px;border:0.5px solid var(--border);background:#fff;color:#555;font-size:13px;cursor:pointer">Someone else</button></div></div>
+    <div style="margin-top:14px"><p class="section-title">Ambulance type</p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--green);background:#e1f5ee;color:var(--green);font-size:13px;cursor:pointer">Basic (BLS)</button><button style="flex:1;padding:10px;border-radius:10px;border:0.5px solid var(--border);background:#fff;color:#555;font-size:13px;cursor:pointer">Advanced (ALS)</button></div></div>
+    <div class="card" style="margin-top:14px;background:#faece7;border:none"><div style="display:flex;justify-content:space-between"><p style="font-size:13px;color:#555">Estimated cost</p><p style="font-size:15px;font-weight:500;color:var(--navy)">&#8358;10,000</p></div><p style="font-size:11px;color:#888;margin-top:4px">Subscribe to pre-pay and save</p></div>
+    <button class="btn-orange" onclick="go('s-tracking')" style="margin-top:4px">Confirm and dispatch</button>
+  </div>
+</div>
+
+<!-- SCREEN: Tracking -->
+<div class="screen" id="s-tracking">
+  <div class="status-bar" style="background:var(--orange)"><span style="color:#fff">9:41</span><span style="color:#fff;font-weight:500">Ambulance dispatched</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="scroll-content">
+    <div style="background:#e8f4f1;height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-bottom:0.5px solid #9fd5c4"><i class="ti ti-ambulance" style="font-size:32px;color:var(--orange)" aria-hidden="true"></i><p style="font-size:13px;color:#0f6e56">Live tracking active</p></div>
+    <div style="padding:16px">
+      <div style="background:var(--orange);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px"><i class="ti ti-clock" style="font-size:24px;color:#fff" aria-hidden="true"></i><div><p style="color:#fff;font-size:20px;font-weight:500">8 mins away</p><p style="color:rgba(255,255,255,0.8);font-size:13px">Arriving at Lekki Phase 1</p></div></div>
+      <div class="card" style="margin-bottom:12px"><p style="font-size:12px;color:#888;margin-bottom:8px">Provider</p><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:var(--green)">EM</div><div style="flex:1"><p style="font-size:13px;font-weight:500">Eight Medical</p><p style="font-size:11px;color:#888">BLS · LND 452 HG</p></div><div style="display:flex;gap:4px;align-items:center"><i class="ti ti-star-filled" style="font-size:13px;color:#ef9f27" aria-hidden="true"></i><span style="font-size:13px;font-weight:500">4.8</span></div></div></div>
+      <div class="card" style="margin-bottom:12px"><p style="font-size:12px;color:#888;margin-bottom:8px">Status</p><div class="dispatch-status"><div class="status-dot" style="background:var(--green)"></div><p style="font-size:13px;font-weight:500;color:var(--green)">En route to you</p></div><div class="dispatch-status"><div class="status-dot" style="background:#ddd"></div><p style="font-size:13px;color:#aaa">On scene</p></div><div class="dispatch-status"><div class="status-dot" style="background:#ddd"></div><p style="font-size:13px;color:#aaa">En route to hospital</p></div></div>
+      <div style="display:flex;gap:8px"><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:12px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-phone" aria-hidden="true"></i> Call dispatcher</button><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:12px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-share" aria-hidden="true"></i> Share location</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Health -->
+<div class="screen" id="s-health">
+  <div class="status-bar"><span>9:41</span><span>Health</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2 style="flex:1">Health monitoring</h2><i class="ti ti-plus" aria-label="add reading" style="cursor:pointer"></i></div>
+  <div class="scroll-content" style="padding:16px">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><p style="font-size:14px;font-weight:500">Blood pressure</p><p style="font-size:11px;color:#888">Last 7 days</p></div><span class="pill pill-green">Normal</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green)">118/76</div><div class="metric-label">Today</div></div><div class="metric-card"><div class="metric-val">121/78</div><div class="metric-label">Yesterday</div></div></div><div style="height:60px;background:var(--grey);border-radius:8px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa">Trend chart</div><button style="width:100%;background:transparent;border:0.5px solid var(--green);color:var(--green);border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">Log new reading</button></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><p style="font-size:14px;font-weight:500">Blood sugar</p><p style="font-size:11px;color:#888">mmol/L</p></div><span class="pill pill-green">Normal</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green)">5.4</div><div class="metric-label">Fasting</div></div><div class="metric-card"><div class="metric-val">7.1</div><div class="metric-label">Post-meal</div></div></div><button style="width:100%;background:transparent;border:0.5px solid var(--green);color:var(--green);border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">Log new reading</button></div>
+    <div class="card"><p style="font-size:14px;font-weight:500;margin-bottom:8px">Medications</p><div class="family-member" style="border:none;padding-bottom:8px;border-bottom:0.5px solid var(--border)"><div style="width:36px;height:36px;background:#e1f5ee;border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="ti ti-pill" style="font-size:18px;color:var(--green)" aria-hidden="true"></i></div><div><p style="font-size:13px;font-weight:500">Amlodipine 5mg</p><p style="font-size:11px;color:#888">Daily · 8:00am</p></div><span class="pill pill-green">Taken</span></div><button style="width:100%;background:transparent;border:0.5px solid var(--border);color:#555;border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">+ Add medication</button></div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+    <div class="nav-item active"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
+    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
+    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
+    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- SCREEN: Family -->
+<div class="screen" id="s-family">
+  <div class="status-bar"><span>9:41</span><span>Family</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2 style="flex:1">Family monitoring</h2><i class="ti ti-plus" style="cursor:pointer" aria-label="add member"></i></div>
+  <div class="scroll-content" style="padding:16px">
+    <div style="background:#faece7;border-radius:12px;padding:12px;margin-bottom:16px;border-left:3px solid var(--orange)"><p style="font-size:13px;font-weight:500;color:#993c1d">Alert — Mama (Okonkwo)</p><p style="font-size:12px;color:#555;margin-top:4px">BP reading of 152/94 logged 20 mins ago.</p><button style="background:var(--orange);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;margin-top:8px">Call her now</button></div>
+    <div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="avatar">MO</div><div style="flex:1"><p style="font-size:14px;font-weight:500">Mama (Okonkwo)</p><p style="font-size:11px;color:#888">Lekki Phase 1 · Hypertension</p></div><span class="pill pill-amber">Check</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--orange);font-size:16px">152/94</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val" style="font-size:16px">6.2</div><div class="metric-label">Blood sugar</div></div></div><div style="display:flex;gap:8px;margin-top:10px"><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:10px;padding:9px;font-size:12px;cursor:pointer">View history</button><button class="btn-orange" style="flex:1;margin-top:0;padding:9px;font-size:12px" onclick="go('s-dispatch')">Request ambulance</button></div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="avatar" style="background:var(--green)">CO</div><div style="flex:1"><p style="font-size:14px;font-weight:500">Dad (Okonkwo)</p><p style="font-size:11px;color:#888">Enugu · Heart condition</p></div><span class="pill pill-green">OK</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green);font-size:16px">124/80</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val" style="font-size:16px">5.8</div><div class="metric-label">Blood sugar</div></div></div></div>
+    <button style="width:100%;background:transparent;border:0.5px dashed var(--border);color:#888;border-radius:12px;padding:14px;font-size:13px;cursor:pointer">+ Add family member</button>
+  </div>
+</div>
+
+<!-- SCREEN: Trivia -->
+<div class="screen" id="s-trivia">
+  <div class="status-bar"><span>9:41</span><span>Daily trivia</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Daily trivia</h2></div>
+  <div class="scroll-content" style="padding:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div><p style="font-size:13px;color:#888">Current streak</p><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">🔥</span><span style="font-size:26px;font-weight:500;color:var(--orange)">7</span><span style="font-size:13px;color:#888">days</span></div></div><div style="text-align:right"><p style="font-size:13px;color:#888">Next milestone</p><p style="font-size:13px;font-weight:500;color:var(--navy)">30 days — &#8358;5,000 credit</p><div class="progress-bar" style="width:120px;margin-top:4px"><div class="progress-fill" style="width:23%"></div></div></div></div>
+    <div class="card" style="border:1.5px solid var(--green)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="pill pill-green">Cardiac</span><div style="font-size:13px;color:#888;display:flex;align-items:center;gap:4px"><i class="ti ti-clock" style="font-size:14px" aria-hidden="true"></i> 30s</div></div>
+      <p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:16px;line-height:1.5">A person collapses in a danfo in Lagos traffic. They are not breathing. What is the FIRST thing you do?</p>
+      <button class="option-btn" id="opt1" onclick="selectAnswer(1)">Give them water to drink</button>
+      <button class="option-btn" id="opt2" onclick="selectAnswer(2)">Call out for help and start CPR</button>
+      <button class="option-btn" id="opt3" onclick="selectAnswer(3)">Wait for them to regain consciousness</button>
+      <button class="option-btn" id="opt4" onclick="selectAnswer(4)">Slap them to wake them up</button>
+    </div>
+    <div id="trivia-result" style="display:none;margin-top:12px"></div>
+    <div class="card" style="margin-top:12px;background:var(--grey);border:none"><p style="font-size:12px;color:#888;margin-bottom:8px">Family streaks</p><div class="family-member" style="border:none;padding:4px 0"><div class="avatar" style="width:28px;height:28px;font-size:11px">MO</div><p style="font-size:13px;flex:1">Mama</p><div style="display:flex;align-items:center;gap:4px"><span>🔥</span><span style="font-size:13px;font-weight:500">3</span></div></div><div class="family-member" style="border:none;padding:4px 0"><div class="avatar" style="width:28px;height:28px;font-size:11px;background:var(--green)">CO</div><p style="font-size:13px;flex:1">Dad</p><div style="display:flex;align-items:center;gap:4px"><span>🔥</span><span style="font-size:13px;font-weight:500">12</span></div></div></div>
+  </div>
+</div>
+
+<!-- SCREEN: Training -->
+<div class="screen" id="s-training">
+  <div class="status-bar"><span>9:41</span><span>Learn</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2 style="flex:1">Emergency training</h2></div>
+  <div class="scroll-content" style="padding:16px">
+    <div style="background:var(--navy);border-radius:14px;padding:14px;margin-bottom:16px"><p style="color:#fff;font-size:14px;font-weight:500;margin-bottom:4px">Your progress</p><p style="color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:10px">3 of 9 modules completed</p><div class="progress-bar" style="background:rgba(255,255,255,0.2)"><div class="progress-fill" style="width:33%"></div></div></div>
+    <p class="section-title">Modules</p>
+    <div class="module-card"><div class="module-icon" style="background:#e1f5ee"><i class="ti ti-car-crash" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Road traffic accident response</p><p style="font-size:11px;color:#888;margin-top:2px">8 mins · Nigeria-specific</p></div><span class="pill pill-green">Done</span></div>
+    <div class="module-card"><div class="module-icon" style="background:#e1f5ee"><i class="ti ti-brain" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Recognising a stroke — FAST</p><p style="font-size:11px;color:#888;margin-top:2px">6 mins · Certificate</p></div><span class="pill pill-green">Done</span></div>
+    <div class="module-card" onclick="go('s-module')"><div class="module-icon" style="background:#faece7"><i class="ti ti-heart" style="font-size:22px;color:var(--orange)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Sickle cell crisis response</p><p style="font-size:11px;color:#888;margin-top:2px">7 mins · Certificate</p></div><span class="pill pill-amber">Start</span></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--grey)"><i class="ti ti-baby-carriage" style="font-size:22px;color:#888" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Maternal emergency response</p><p style="font-size:11px;color:#888;margin-top:2px">9 mins · Certificate</p></div><span class="pill" style="background:var(--grey);color:#888">Locked</span></div>
+    <div class="module-card"><div class="module-icon" style="background:var(--grey)"><i class="ti ti-pill" style="font-size:22px;color:#888" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Malaria vs typhoid — when to act</p><p style="font-size:11px;color:#888;margin-top:2px">5 mins · Nigeria-specific</p></div><span class="pill" style="background:var(--grey);color:#888">Locked</span></div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
+    <div class="nav-item active"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
+    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
+    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- SCREEN: Module -->
+<div class="screen" id="s-module">
+  <div class="status-bar"><span>9:41</span><span>Training</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Sickle cell crisis</h2></div>
+  <div class="scroll-content">
+    <div style="background:var(--navy);height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px"><i class="ti ti-heart" style="font-size:40px;color:var(--orange)" aria-hidden="true"></i><p style="color:#fff;font-size:13px">7 minutes · Certificate on completion</p></div>
+    <div style="padding:16px">
+      <div style="display:flex;gap:8px;margin-bottom:16px"><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">4</p><p style="font-size:11px;color:#888">Sections</p></div><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">7</p><p style="font-size:11px;color:#888">Minutes</p></div><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">5</p><p style="font-size:11px;color:#888">Questions</p></div></div>
+      <p style="font-size:14px;font-weight:500;margin-bottom:8px">What you will learn</p>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">How to recognise a sickle cell crisis in Nigeria</p></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">Immediate steps — pain management and hydration</p></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">When to call Neurona and request an ambulance</p></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">What to tell the paramedic on arrival</p></div>
+      <button class="btn-primary">Start module</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Subscription -->
+<div class="screen" id="s-subscription">
+  <div class="status-bar"><span>9:41</span><span>Plans</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2>Choose a plan</h2></div>
+  <div class="scroll-content" style="padding:16px">
+    <p style="font-size:13px;color:#888;margin-bottom:16px">Upgrade to pre-pay your ambulance and get priority dispatch.</p>
+    <div class="card" style="margin-bottom:10px;border:1.5px solid var(--green)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><p style="font-size:15px;font-weight:500;color:var(--navy)">Individual</p><span class="pill pill-green">Most popular</span></div><p style="font-size:22px;font-weight:500;color:var(--green)">&#8358;15,000<span style="font-size:13px;color:#888;font-weight:400">/year</span></p><div style="margin:10px 0;padding:10px 0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">1 pre-paid ambulance trip per year</p></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">Priority dispatch</p></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">Full health monitoring</p></div><div style="display:flex;align-items:center;gap:8px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">All training modules</p></div></div><button class="btn-primary">Select Individual</button></div>
+    <div class="card" style="margin-bottom:10px"><p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:4px">Family</p><p style="font-size:22px;font-weight:500;color:var(--navy)">&#8358;35,000<span style="font-size:13px;color:#888;font-weight:400">/year · up to 4 members</span></p><p style="font-size:12px;color:#888;margin-top:6px">2 pre-paid trips · All monitoring features</p><button class="btn-outline" style="margin-top:10px">Select Family</button></div>
+    <div class="card"><p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:4px">Premium</p><p style="font-size:22px;font-weight:500;color:var(--navy)">&#8358;50,000<span style="font-size:13px;color:#888;font-weight:400">/year</span></p><p style="font-size:12px;color:#888;margin-top:6px">5 pre-paid trips · Priority dispatch · All features</p><button class="btn-outline" style="margin-top:10px">Select Premium</button></div>
+  </div>
+</div>
+
+<!-- SCREEN: Profile -->
+<div class="screen" id="s-profile">
+  <div class="status-bar"><span>9:41</span><span>Profile</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
+  <div class="header"><h2 style="flex:1">Profile</h2></div>
+  <div class="scroll-content" style="padding:16px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid var(--border)"><div class="avatar" style="width:52px;height:52px;font-size:18px;background:var(--green)">AO</div><div><p style="font-size:16px;font-weight:500">Amara Okonkwo</p><p style="font-size:12px;color:#888">+234 801 234 5678 · Lagos</p><span class="pill pill-green" style="margin-top:4px">Free plan</span></div></div>
+    <div style="background:#e1f5ee;border-radius:12px;padding:12px;margin-bottom:16px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="go('s-subscription')"><i class="ti ti-star" style="font-size:22px;color:var(--green)" aria-hidden="true"></i><div style="flex:1"><p style="font-size:13px;font-weight:500;color:var(--navy)">Upgrade your plan</p><p style="font-size:11px;color:#888">Pre-pay your ambulance from &#8358;15,000/yr</p></div><i class="ti ti-arrow-right" style="color:var(--green)" aria-hidden="true"></i></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="go('s-profile-setup')"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-user" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Emergency profile</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
+      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="go('s-family')"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-users" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Family monitoring</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
+      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-bell" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Notifications</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
+      <div style="padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-help" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Help and support</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
+    </div>
+    <button style="width:100%;background:transparent;border:0.5px solid #fee;color:#a32d2d;border-radius:12px;padding:13px;font-size:14px;cursor:pointer;margin-top:12px">Log out</button>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
+    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
+    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
+    <div class="nav-item active"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const NO_BACK = new Set(['s-welcome','s-home']);
+const history = [];
+
+function go(id){
+  const cur = document.querySelector('.screen.active');
+  if(cur) history.push(cur.id);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t = document.getElementById(id);
+  if(t){ t.classList.add('active'); t.scrollTop=0; }
+  const btn = document.getElementById('global-back');
+  if(NO_BACK.has(id)||history.length===0){ btn.classList.remove('visible'); }
+  else { btn.classList.add('visible'); }
+}
+
+function goBack(){
+  if(history.length===0) return;
+  const prev = history.pop();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const t = document.getElementById(prev);
+  if(t){ t.classList.add('active'); t.scrollTop=0; }
+  const btn = document.getElementById('global-back');
+  if(NO_BACK.has(prev)||history.length===0){ btn.classList.remove('visible'); }
+  else { btn.classList.add('visible'); }
+}
+
+function startCPR(){
+  let count = 30;
+  const el = document.getElementById('cpr-counter');
+  if(!el) return;
+  el.style.color = '#E8512D';
+  const interval = setInterval(function(){
+    count--;
+    el.textContent = count;
+    if(count <= 0){
+      clearInterval(interval);
+      el.textContent = '✓';
+      el.style.color = '#22826E';
+      el.style.fontSize = '36px';
+      el.parentElement.querySelector('button').textContent = 'Done — give 2 rescue breaths';
+      el.parentElement.querySelector('button').style.background = '#22826E';
+    }
+  }, 600);
+}
+
+function selectAnswer(n){
+  const correct=2;
+  const btns=[1,2,3,4].map(i=>document.getElementById('opt'+i));
+  btns.forEach(b=>{b.style.pointerEvents='none'});
+  if(n===correct){
+    btns[n-1].style.background='#e1f5ee';btns[n-1].style.borderColor='#22826E';btns[n-1].style.color='#0f6e56';
+    document.getElementById('trivia-result').style.display='block';
+    document.getElementById('trivia-result').innerHTML='<div style="background:#e1f5ee;border-radius:12px;padding:14px;border-left:3px solid #22826E"><p style="font-size:13px;font-weight:500;color:#0f6e56">&#10003; Correct! Streak: 8 days &#128293;</p><p style="font-size:12px;color:#555;margin-top:6px;line-height:1.5">In any unconscious, non-breathing person — shout for help and start CPR immediately. Do not wait for an ambulance before starting chest compressions.</p></div>';
+  } else {
+    btns[n-1].style.background='#fcebeb';btns[n-1].style.borderColor='#e24b4a';btns[n-1].style.color='#a32d2d';
+    btns[correct-1].style.background='#e1f5ee';btns[correct-1].style.borderColor='#22826E';btns[correct-1].style.color='#0f6e56';
+    document.getElementById('trivia-result').style.display='block';
+    document.getElementById('trivia-result').innerHTML='<div style="background:#fcebeb;border-radius:12px;padding:14px;border-left:3px solid #e24b4a"><p style="font-size:13px;font-weight:500;color:#a32d2d">&#10007; Streak broken. Correct answer: Call out for help and start CPR.</p><p style="font-size:12px;color:#555;margin-top:6px;line-height:1.5">In any unconscious, non-breathing person — shout for help and start CPR immediately.</p></div>';
+  }
+}
+</script>
+</body>
+</html>
