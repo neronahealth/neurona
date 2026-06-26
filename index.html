@@ -1,591 +1,2682 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neurona Health — Consumer App Wireframe</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#22826E;--orange:#E8512D;--navy:#1A1A2E;--grey:#F5F5F5;--border:#e0e0e0}
-body{font-family:Arial,sans-serif;background:#f0f0f0;display:flex;justify-content:center;padding:2rem 0;min-height:100vh}
-.phone{width:375px;height:780px;background:#fff;border-radius:40px;border:8px solid #222;overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,0,0,0.18)}
-.screen{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;overflow:hidden}
-.screen.active{display:flex}
-.status-bar{background:var(--navy);color:#fff;font-size:11px;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-.nav-bar{background:#fff;border-top:0.5px solid var(--border);padding:8px 0 4px;display:flex;justify-content:space-around;flex-shrink:0}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#888;cursor:pointer;padding:2px 8px}
-.nav-item.active{color:var(--green)}
-.nav-item i{font-size:20px}
-.scroll-content{flex:1;overflow-y:auto}
-.header{background:var(--navy);color:#fff;padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0}
-.header h2{font-size:16px;font-weight:500}
-.btn-primary{background:var(--green);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
-.btn-orange{background:var(--orange);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
-.btn-outline{background:transparent;color:var(--green);border:1.5px solid var(--green);border-radius:12px;padding:14px;font-size:15px;font-weight:500;width:100%;cursor:pointer;margin-top:8px}
-.card{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
-.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
-.pill-green{background:#e1f5ee;color:#0f6e56}
-.pill-orange{background:#faece7;color:#993c1d}
-.pill-amber{background:#faeeda;color:#854f0b}
-input[type=text],input[type=tel]{width:100%;border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;margin-top:6px;outline:none}
-input:focus{border-color:var(--green)}
-select{width:100%;border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;margin-top:6px;background:#fff}
-.section-title{font-size:12px;color:#888;font-weight:500;letter-spacing:0.5px;margin-bottom:8px;text-transform:uppercase}
-.sos-btn{width:110px;height:110px;border-radius:55px;background:var(--orange);border:none;color:#fff;font-size:18px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0 auto}
-.sos-btn i{font-size:32px}
-.nora-bubble{background:var(--grey);border-radius:16px;border-top-left-radius:4px;padding:12px 14px;font-size:14px;color:#333;max-width:85%;margin-bottom:12px;line-height:1.5}
-.nora-response{background:var(--green);border-radius:16px;border-top-right-radius:4px;padding:12px 14px;font-size:14px;color:#fff;max-width:85%;margin-bottom:12px;margin-left:auto;line-height:1.5}
-.option-btn{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:13px;font-size:14px;width:100%;cursor:pointer;margin-bottom:8px;text-align:left;color:#333}
-.metric-row{display:flex;gap:8px;margin-bottom:8px}
-.metric-card{flex:1;background:var(--grey);border-radius:12px;padding:12px;text-align:center}
-.metric-val{font-size:22px;font-weight:500;color:var(--navy)}
-.metric-label{font-size:11px;color:#888;margin-top:2px}
-.progress-bar{height:6px;background:#eee;border-radius:3px;margin-top:4px}
-.progress-fill{height:6px;background:var(--green);border-radius:3px}
-.tag{background:var(--grey);border-radius:8px;padding:4px 10px;font-size:12px;color:#555;display:inline-block;margin:2px}
-.family-member{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
-.avatar{width:36px;height:36px;border-radius:18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
-.module-card{background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.module-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dispatch-status{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:13px}
-.status-dot{width:10px;height:10px;border-radius:5px;flex-shrink:0}
-.map-placeholder{background:#e8f4f1;border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;color:#0f6e56;flex-direction:column;gap:6px;border:0.5px solid #9fd5c4}
-.back-btn{position:absolute;bottom:80px;left:16px;width:40px;height:40px;border-radius:20px;background:var(--navy);border:none;color:#fff;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.25)}
-.back-btn.visible{display:flex}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuronaHealth Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CSS CUSTOM PROPERTIES - DESIGN TOKENS
+       ======================================== */
+    :root {
+      /* Brand Colors */
+      --brand-orange: #FF6B35;
+      --brand-orange-soft: #FFE6D8;
+      --brand-blue: #2E5BFF;
+      --brand-blue-soft: #DDE5FF;
+      --brand-green: #22C55E;
+      --brand-green-soft: #D6F5E2;
+
+      /* Accent Colors */
+      --accent-purple: #8B5CF6;
+      --accent-purple-soft: #ECE3FE;
+      --accent-cyan: #7DD3FC;
+      --accent-coral: #FB7185;
+      --accent-amber: #F59E0B;
+
+      /* Surface Colors */
+      --surface: #FAF8F5;
+      --surface-2: #F1F3F7;
+      --hairline: #ECECEC;
+      --white: #FFFFFF;
+      --black: #000000;
+
+      /* Ink Colors */
+      --ink: #0F1117;
+      --ink-soft: #4B5266;
+      --ink-inverse: #FFFFFF;
+
+      /* Healthcare Semantic */
+      --emergency: #EF4444;
+      --emergency-muted: #FEE2E2;
+      --urgent: #F59E0B;
+      --urgent-muted: #FEF3C7;
+      --routine: #22C55E;
+      --routine-muted: #DCFCE7;
+      --ai-triage: #8B5CF6;
+      --ai-triage-muted: #EDE9FE;
+
+      /* UI Semantic */
+      --background: #FFFFFF;
+      --foreground: #0F1117;
+      --card: #FFFFFF;
+      --card-foreground: #0F1117;
+      --popover: #FFFFFF;
+      --popover-foreground: #0F1117;
+      --primary: #2E5BFF;
+      --primary-foreground: #FFFFFF;
+      --secondary: #FAF8F5;
+      --secondary-foreground: #0F1117;
+      --muted: #F1F3F7;
+      --muted-foreground: #4B5266;
+      --accent: #FF6B35;
+      --accent-foreground: #FFFFFF;
+      --destructive: #EF4444;
+      --destructive-foreground: #FFFFFF;
+      --border: #ECECEC;
+      --input: #ECECEC;
+      --ring: #2E5BFF;
+
+      /* Chart Colors */
+      --chart-1: #2E5BFF;
+      --chart-2: #FF6B35;
+      --chart-3: #22C55E;
+      --chart-4: #8B5CF6;
+      --chart-5: #F59E0B;
+
+      /* Status */
+      --status-online: #22C55E;
+      --status-busy: #F59E0B;
+      --status-offline: #94A3B8;
+
+      /* Typography */
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+
+      /* Shadows */
+      --shadow-soft: 0 24px 60px -20px rgba(46, 91, 255, 0.18), 0 8px 24px -12px rgba(15, 17, 23, 0.08);
+      --shadow-card: 0 18px 40px -22px rgba(15, 17, 23, 0.18);
+
+      /* Radii */
+      --radius-sm: 0.125rem;
+      --radius: 0.25rem;
+      --radius-md: 0.375rem;
+      --radius-lg: 0.5rem;
+      --radius-xl: 0.75rem;
+      --radius-2xl: 1rem;
+      --radius-3xl: 1.5rem;
+      --radius-4xl: 2rem;
+      --radius-full: 9999px;
+
+      /* Layout */
+      --sidebar-width: 280px;
+      --header-height: 64px;
+    }
+
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --surface: #12182B;
+      --surface-2: #1A2238;
+      --hairline: #27324A;
+      --ink: #F5F7FB;
+      --ink-soft: #B8C2D9;
+
+      --background: #0B1020;
+      --foreground: #F5F7FB;
+      --card: #12182B;
+      --card-foreground: #F5F7FB;
+      --popover: #12182B;
+      --popover-foreground: #F5F7FB;
+      --primary: #7C97FF;
+      --primary-foreground: #08101F;
+      --secondary: #1A2238;
+      --secondary-foreground: #F5F7FB;
+      --muted: #1A2238;
+      --muted-foreground: #B8C2D9;
+      --accent: #FF8A5F;
+      --accent-foreground: #08101F;
+      --border: #27324A;
+      --input: #27324A;
+      --ring: #7C97FF;
+
+      --chart-1: #7C97FF;
+      --chart-2: #FF8A5F;
+      --chart-3: #4ADE80;
+      --chart-4: #A78BFA;
+      --chart-5: #FBBF24;
+
+      --shadow-soft: 0 24px 60px -20px rgba(124, 151, 255, 0.24), 0 8px 24px -12px rgba(8, 16, 31, 0.45);
+      --shadow-card: 0 18px 40px -22px rgba(8, 16, 31, 0.5);
+    }
+
+    /* ========================================
+       BASE STYLES
+       ======================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 24px);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    /* ========================================
+       LAYOUT
+       ======================================== */
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      grid-template-rows: var(--header-height) 1fr;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      grid-column: 1 / -1;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--foreground);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-blue) 100%);
+      border-radius: var(--radius-lg);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Search */
+    .search-wrapper {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--foreground);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+    }
+
+    .search-results.active {
+      display: block;
+    }
+
+    .search-result-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--surface);
+    }
+
+    .search-result-item mark {
+      background: rgba(46, 91, 255, 0.2);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--foreground);
+      transition: background-color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-2);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: var(--background);
+      padding: 24px 0;
+    }
+
+    .sidebar-section {
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      color: var(--foreground);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .sidebar-link:hover {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .sidebar-link.active {
+      background: rgba(46, 91, 255, 0.1);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main {
+      overflow-y: auto;
+      padding: 32px 48px;
+      max-width: 1200px;
+    }
+
+    /* ========================================
+       SECTIONS
+       ======================================== */
+    .section {
+      margin-bottom: 64px;
+      scroll-margin-top: calc(var(--header-height) + 24px);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: var(--muted-foreground);
+      margin-bottom: 32px;
+    }
+
+    .subsection {
+      margin-bottom: 48px;
+    }
+
+    .subsection-title {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    /* ========================================
+       INTRO SECTION
+       ======================================== */
+    .intro-hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      padding: 48px 0;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .intro-subtitle {
+      font-size: 1.25rem;
+      color: var(--muted-foreground);
+      margin-bottom: 24px;
+    }
+
+    .intro-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+
+    /* ========================================
+       COLOR PALETTE
+       ======================================== */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .color-card {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .color-swatch {
+      height: 80px;
+    }
+
+    .color-info {
+      padding: 12px;
+    }
+
+    .color-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .color-value {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .color-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+    }
+
+    .color-group-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .color-pair {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .color-pair:last-child {
+      margin-bottom: 0;
+    }
+
+    .color-pair-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .color-pair-info {
+      flex: 1;
+    }
+
+    .color-pair-name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .color-pair-value {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+    }
+
+    /* Semantic Colors */
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .semantic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .semantic-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .semantic-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .semantic-title {
+      font-weight: 600;
+    }
+
+    .semantic-body {
+      padding: 0 20px 20px;
+    }
+
+    /* ========================================
+       TYPOGRAPHY
+       ======================================== */
+    .typography-sample {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 24px;
+    }
+
+    .font-sample {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .font-sample:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .font-name {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .font-preview {
+      font-size: 1.5rem;
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .size-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .size-label {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-bottom: 4px;
+    }
+
+    .size-value {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* ========================================
+       SPACING, RADIUS, SHADOWS
+       ======================================== */
+    .spacing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .spacing-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+
+    .spacing-label {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-bottom: 8px;
+    }
+
+    .spacing-value {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+
+    .spacing-bar {
+      height: 8px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 16px;
+    }
+
+    .radius-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .radius-preview {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      margin: 0 auto 12px;
+    }
+
+    .radius-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .radius-value {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+    }
+
+    .shadow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .shadow-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+    }
+
+    .shadow-preview {
+      height: 80px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+    }
+
+    .shadow-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ========================================
+       COMPONENTS
+       ======================================== */
+    .component-section {
+      scroll-margin-top: calc(var(--header-height) + 24px);
+      margin-bottom: 80px;
+    }
+
+    .component-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .component-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .component-badge {
+      padding: 4px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+
+    .component-description {
+      color: var(--muted-foreground);
+      margin-bottom: 32px;
+    }
+
+    .preview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .preview-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .preview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      outline: none;
+    }
+
+    .btn:focus-visible {
+      box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+    }
+
+    .btn-default {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .btn-default:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.8;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--foreground);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--foreground);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+    }
+
+    .btn-destructive {
+      background: var(--destructive);
+      color: var(--destructive-foreground);
+    }
+
+    .btn-destructive:hover {
+      opacity: 0.9;
+    }
+
+    .btn-link {
+      background: transparent;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.75rem;
+    }
+
+    .btn-lg {
+      padding: 12px 24px;
+      font-size: 1rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Badge Styles */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-md);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-default {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .badge-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .badge-destructive {
+      background: var(--destructive);
+      color: var(--destructive-foreground);
+    }
+
+    .badge-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--foreground);
+    }
+
+    /* Healthcare Badges */
+    .badge-emergency {
+      background: var(--emergency);
+      color: white;
+    }
+
+    .badge-urgent {
+      background: var(--urgent);
+      color: white;
+    }
+
+    .badge-routine {
+      background: var(--routine);
+      color: white;
+    }
+
+    .badge-ai-triage {
+      background: var(--ai-triage);
+      color: white;
+    }
+
+    /* Input Styles */
+    .input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.1);
+    }
+
+    .input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .input::placeholder {
+      color: var(--muted-foreground);
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+    }
+
+    .card-header {
+      padding: 24px 24px 0;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-footer {
+      padding: 0 24px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Alert Styles */
+    .alert {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+
+    .alert-destructive {
+      border-color: var(--destructive);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .alert-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .alert-description {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+
+    /* Avatar Styles */
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .avatar-sm { width: 32px; height: 32px; font-size: 0.75rem; }
+    .avatar-md { width: 40px; height: 40px; font-size: 0.875rem; }
+    .avatar-lg { width: 48px; height: 48px; font-size: 1rem; }
+    .avatar-xl { width: 64px; height: 64px; font-size: 1.25rem; }
+
+    /* Checkbox */
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--background);
+      cursor: pointer;
+    }
+
+    .checkbox:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Switch */
+    .switch {
+      width: 44px;
+      height: 24px;
+      background: var(--muted);
+      border-radius: var(--radius-full);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: var(--radius-full);
+      transition: transform 0.2s;
+    }
+
+    .switch.active {
+      background: var(--primary);
+    }
+
+    .switch.active::after {
+      transform: translateX(20px);
+    }
+
+    /* Progress */
+    .progress {
+      height: 8px;
+      background: var(--muted);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--radius-full);
+      transition: width 0.3s;
+    }
+
+    /* Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--muted) 25%, var(--surface) 50%, var(--muted) 75%);
+      background-size: 200% 100%;
+      animation: skeleton-loading 1.5s infinite;
+      border-radius: var(--radius-md);
+    }
+
+    @keyframes skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Separator */
+    .separator {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 12px 16px;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab:hover {
+      color: var(--foreground);
+    }
+
+    .tab.active {
+      color: var(--foreground);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ========================================
+       RESPONSIVE
+       ======================================== */
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .intro-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .intro-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .intro-title {
+        font-size: 2rem;
+      }
+
+      .intro-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .search-wrapper {
+        display: none;
+      }
+    }
+
+    /* ========================================
+       UTILITIES
+       ======================================== */
+    .mt-4 { margin-top: 16px; }
+    .mt-8 { margin-top: 32px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-8 { margin-bottom: 32px; }
+    .gap-2 { gap: 8px; }
+    .gap-4 { gap: 16px; }
+    .text-center { text-align: center; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+  </style>
 </head>
 <body>
-
-<div class="phone" id="phone">
-
-<button class="back-btn" id="global-back" onclick="goBack()" aria-label="go back">
-  <i class="ti ti-arrow-left" aria-hidden="true"></i>
-</button>
-
-<!-- SCREEN: Welcome -->
-<div class="screen active" id="s-welcome">
-  <div style="background:var(--navy);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center">
-    <div style="width:72px;height:72px;background:var(--green);border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
-      <i class="ti ti-ambulance" style="font-size:36px;color:#fff" aria-hidden="true"></i>
-    </div>
-    <h1 style="color:#fff;font-size:26px;font-weight:500;margin-bottom:12px">Neurona Health</h1>
-    <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.6;margin-bottom:8px">Emergencies are scary enough.</p>
-    <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.6;margin-bottom:32px">No confusion. No scrambling. Just help.</p>
-    <button class="btn-primary" onclick="go('s-register')">Get started</button>
-    <button class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff;margin-top:8px" onclick="go('s-register')">I already have an account</button>
-    <p style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:24px">Starting in Lagos. Building for Africa.</p>
-  </div>
-</div>
-
-<!-- SCREEN: Register -->
-<div class="screen" id="s-register">
-  <div class="status-bar"><span>9:41</span><span>Neurona</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Create account</h2></div>
-  <div class="scroll-content" style="padding:24px">
-    <p style="font-size:13px;color:#888;margin-bottom:20px">Enter your Nigerian phone number to get started.</p>
-    <label style="font-size:13px;color:#555;font-weight:500">Full name</label>
-    <input type="text" placeholder="e.g. Amara Okonkwo">
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:16px;display:block">Phone number</label>
-    <div style="display:flex;gap:8px;margin-top:6px">
-      <div style="background:var(--grey);border:0.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;white-space:nowrap">🇳🇬 +234</div>
-      <input type="tel" placeholder="0801 234 5678" style="margin-top:0">
-    </div>
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:16px;display:block">City</label>
-    <select><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option></select>
-    <button class="btn-primary" onclick="go('s-profile-setup')" style="margin-top:24px">Send verification code</button>
-    <p style="font-size:11px;color:#aaa;text-align:center;margin-top:12px">NDPR compliant. Your data is protected.</p>
-  </div>
-</div>
-
-<!-- SCREEN: Emergency Profile Setup -->
-<div class="screen" id="s-profile-setup">
-  <div class="status-bar"><span>9:41</span><span>Neurona</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Emergency profile</h2></div>
-  <div class="scroll-content" style="padding:20px">
-    <div style="background:#e1f5ee;border-radius:12px;padding:12px;margin-bottom:16px;font-size:13px;color:#0f6e56"><i class="ti ti-info-circle" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>This information helps our dispatchers act fast in an emergency.</div>
-    <label style="font-size:13px;color:#555;font-weight:500">Blood group</label>
-    <select><option>Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>O+</option><option>O-</option></select>
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Genotype</label>
-    <select><option>Select genotype</option><option>AA</option><option>AS</option><option>SS</option><option>AC</option></select>
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Known conditions</label>
-    <div style="margin-top:6px"><span class="tag">Hypertension</span><span class="tag">Diabetes</span><span class="tag">Asthma</span><span class="tag">Sickle cell</span><span class="tag">+ Add</span></div>
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Allergies</label>
-    <input type="text" placeholder="e.g. Penicillin, peanuts">
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:14px;display:block">Emergency contact 1</label>
-    <input type="text" placeholder="Name and phone number">
-    <label style="font-size:13px;color:#555;font-weight:500;margin-top:10px;display:block">Emergency contact 2</label>
-    <input type="text" placeholder="Name and phone number">
-    <button class="btn-primary" onclick="go('s-home')" style="margin-top:20px">Save and continue</button>
-  </div>
-</div>
-
-<!-- SCREEN: Home -->
-<div class="screen" id="s-home">
-  <div class="status-bar"><span>9:41</span><span>Lagos</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="scroll-content">
-    <div style="background:var(--navy);padding:16px 16px 24px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div><p style="color:rgba(255,255,255,0.6);font-size:12px">Good morning</p><p style="color:#fff;font-size:18px;font-weight:500">Amara</p></div>
-        <div style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="go('s-profile')"><i class="ti ti-user" style="color:#fff;font-size:18px" aria-hidden="true"></i></div>
+  <div class="layout">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <a href="#introduction" class="logo">
+          <div class="logo-icon"></div>
+          <span>NeuronaHealth</span>
+        </a>
       </div>
-      <button class="sos-btn" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-label="SOS"></i><span style="font-size:14px;font-weight:500">SOS</span></button>
-      <p style="color:rgba(255,255,255,0.5);font-size:11px;text-align:center;margin-top:8px">Tap in an emergency</p>
-    </div>
-    <div style="display:flex;border-bottom:0.5px solid var(--border)">
-      <div style="flex:1;padding:12px;text-align:center;border-right:0.5px solid var(--border);cursor:pointer" onclick="go('s-dispatch')"><i class="ti ti-ambulance" style="font-size:22px;color:var(--orange)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Request</p></div>
-      <div style="flex:1;padding:12px;text-align:center;border-right:0.5px solid var(--border);cursor:pointer"><i class="ti ti-phone" style="font-size:22px;color:var(--green)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Helpline</p></div>
-      <div style="flex:1;padding:12px;text-align:center;cursor:pointer" onclick="go('s-family')"><i class="ti ti-users" style="font-size:22px;color:var(--navy)" aria-hidden="true"></i><p style="font-size:11px;margin-top:4px;color:#555">Family</p></div>
-    </div>
-    <div style="padding:16px">
-      <div class="card" onclick="go('s-health')" style="cursor:pointer">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><p style="font-size:13px;font-weight:500;color:var(--navy)">Health summary</p><span class="pill pill-green">Normal</span></div>
-        <div class="metric-row"><div class="metric-card"><div class="metric-val">118/76</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val">5.4</div><div class="metric-label">Blood sugar</div></div></div>
-        <p style="font-size:11px;color:#aaa;margin-top:4px">Last logged: today, 7:30am</p>
+      <div class="header-actions">
+        <div class="search-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" class="search-input" id="search" placeholder="Search components..." autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+          <span id="themeIcon">☀️</span>
+          <span id="themeText">Light</span>
+        </button>
       </div>
-      <div class="card" onclick="go('s-family')" style="cursor:pointer">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><p style="font-size:13px;font-weight:500;color:var(--navy)">Family monitoring</p><i class="ti ti-arrow-right" style="color:#aaa" aria-hidden="true"></i></div>
-        <div class="family-member" style="border:none;padding:0"><div class="avatar">MO</div><div style="flex:1"><p style="font-size:13px;font-weight:500">Mama (Okonkwo)</p><p style="font-size:11px;color:#888">BP: 132/84 · Elevated</p></div><span class="pill pill-amber">Check</span></div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Getting Started</div>
+        <a href="#introduction" class="sidebar-link">Introduction</a>
       </div>
-      <div class="card" onclick="go('s-trivia')" style="cursor:pointer">
-        <div style="display:flex;justify-content:space-between;align-items:center"><div><p style="font-size:13px;font-weight:500;color:var(--navy)">Daily trivia</p><p style="font-size:11px;color:#888;margin-top:2px">Keep your streak going</p></div><div style="text-align:center"><div style="font-size:28px">🔥</div><p style="font-size:12px;font-weight:500;color:var(--orange)">7 days</p></div></div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Foundations</div>
+        <a href="#colors" class="sidebar-link">Colors</a>
+        <a href="#typography" class="sidebar-link">Typography</a>
+        <a href="#spacing" class="sidebar-link">Spacing</a>
+        <a href="#radii" class="sidebar-link">Border Radius</a>
+        <a href="#shadows" class="sidebar-link">Shadows</a>
+        <a href="#animations" class="sidebar-link">Animations</a>
       </div>
-    </div>
-  </div>
-  <div class="nav-bar">
-    <div class="nav-item active" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
-    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
-    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
-    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
-    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
-  </div>
-</div>
-
-<!-- SCREEN: SOS Choice -->
-<div class="screen" id="s-sos-choice">
-  <div style="background:var(--navy);flex:1;display:flex;flex-direction:column;padding:24px">
-    <p style="color:#fff;font-size:17px;font-weight:500;margin-bottom:8px">What do you need?</p>
-    <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-bottom:24px">Tell us what's happening and we'll help you right away.</p>
-    <div style="display:flex;gap:12px;margin-bottom:16px">
-      <button style="background:rgba(232,81,45,0.1);border:1.5px solid var(--orange);border-radius:16px;padding:20px;cursor:pointer;text-align:center;flex:1" onclick="go('s-nora-start')">
-        <i class="ti ti-robot" style="font-size:28px;color:var(--orange);display:block;margin-bottom:8px" aria-hidden="true"></i>
-        <p style="font-size:14px;font-weight:500;color:#fff">Talk to Nora</p>
-        <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px">AI guides you step by step</p>
-      </button>
-      <button style="background:rgba(34,130,110,0.1);border:1.5px solid var(--green);border-radius:16px;padding:20px;cursor:pointer;text-align:center;flex:1" onclick="go('s-dispatch')">
-        <i class="ti ti-ambulance" style="font-size:28px;color:var(--green);display:block;margin-bottom:8px" aria-hidden="true"></i>
-        <p style="font-size:14px;font-weight:500;color:#fff">Request ambulance</p>
-        <p style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px">Direct dispatch now</p>
-      </button>
-    </div>
-    <button style="background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.2);border-radius:14px;padding:16px;color:#fff;font-size:14px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px"><i class="ti ti-phone" style="font-size:22px" aria-hidden="true"></i>Call emergency line</button>
-    <p style="color:rgba(255,255,255,0.3);font-size:11px;text-align:center;margin-top:16px">A human operator is always available</p>
-  </div>
-</div>
-
-<!-- SCREEN: Nora Start -->
-<div class="screen" id="s-nora-start">
-  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
-    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">AI emergency guidance · Clinically governed</p></div>
-    <span style="background:rgba(34,130,110,0.3);color:#5dcaa5;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500">Live</span>
-  </div>
-  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
-    <div class="nora-bubble" style="margin-bottom:8px"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>Hi Amara, I'm here to help. Stay calm — I'll guide you through this.</div>
-    <div class="nora-bubble">What is happening right now? Choose the closest description.</div>
-    <div style="margin-top:8px">
-      <button class="option-btn" onclick="go('s-nora-q2')"><i class="ti ti-heart" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>Chest pain or heart problem</button>
-      <button class="option-btn"><i class="ti ti-brain" style="margin-right:8px;color:#7f77dd" aria-hidden="true"></i>Possible stroke or collapse</button>
-      <button class="option-btn"><i class="ti ti-lungs" style="margin-right:8px;color:#178add" aria-hidden="true"></i>Breathing difficulty</button>
-      <button class="option-btn"><i class="ti ti-car-crash" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>Accident or injury</button>
-      <button class="option-btn"><i class="ti ti-dots" style="margin-right:8px;color:#888" aria-hidden="true"></i>Something else</button>
-    </div>
-  </div>
-  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose. All pathways are physician-reviewed.</p></div>
-</div>
-
-<!-- SCREEN: Nora Q2 -->
-<div class="screen" id="s-nora-q2">
-  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
-    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">Cardiac pathway</p></div>
-    <div style="background:rgba(255,255,255,0.1);border-radius:20px;padding:4px 10px;font-size:12px;color:#fff">2 / 4</div>
-  </div>
-  <div style="background:#eee;height:4px;flex-shrink:0"><div style="background:var(--orange);height:4px;width:50%"></div></div>
-  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
-    <div class="nora-response">Chest pain or heart problem</div>
-    <div class="nora-bubble"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>Is the person conscious and breathing?</div>
-    <button class="option-btn" onclick="go('s-nora-q3')" style="margin-top:8px"><i class="ti ti-check" style="margin-right:8px;color:var(--green)" aria-hidden="true"></i>Yes, conscious and breathing</button>
-    <button class="option-btn" onclick="go('s-nora-cpr')"><i class="ti ti-x" style="margin-right:8px;color:var(--orange)" aria-hidden="true"></i>No — unconscious or not breathing</button>
-    <button class="option-btn" onclick="go('s-nora-cpr')"><i class="ti ti-question-mark" style="margin-right:8px;color:#888" aria-hidden="true"></i>I'm not sure</button>
-  </div>
-  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose.</p></div>
-</div>
-
-<!-- SCREEN: Nora Q3 -->
-<div class="screen" id="s-nora-q3">
-  <div class="status-bar" style="background:var(--navy)"><span style="color:#fff">9:41</span><span style="color:#fff">Nora</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div style="background:var(--navy);padding:16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
-    <div style="flex:1"><p style="color:#fff;font-weight:500">Nora</p><p style="color:rgba(255,255,255,0.5);font-size:12px">Cardiac pathway</p></div>
-    <div style="background:rgba(255,255,255,0.1);border-radius:20px;padding:4px 10px;font-size:12px;color:#fff">3 / 4</div>
-  </div>
-  <div style="background:#eee;height:4px;flex-shrink:0"><div style="background:var(--orange);height:4px;width:75%"></div></div>
-  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
-    <div class="nora-response">Yes, conscious and breathing</div>
-    <div class="nora-bubble"><p style="font-size:12px;color:var(--green);font-weight:500;margin-bottom:4px">Nora</p>How would you describe the chest pain?</div>
-    <button class="option-btn" onclick="go('s-nora-dispatch')" style="margin-top:8px">Severe — crushing, squeezing pain</button>
-    <button class="option-btn" onclick="go('s-nora-dispatch')">Spreading to the arm, jaw or back</button>
-    <button class="option-btn" onclick="go('s-nora-aande')">Mild discomfort, no spreading</button>
-    <button class="option-btn" onclick="go('s-nora-aande')">Comes and goes with movement</button>
-  </div>
-  <div style="padding:12px;background:#fff;border-top:0.5px solid var(--border);flex-shrink:0"><p style="font-size:11px;color:#aaa;text-align:center">Nora navigates — she does not diagnose.</p></div>
-</div>
-
-<!-- SCREEN: Nora — Dispatch (Conscious) -->
-<div class="screen" id="s-nora-dispatch">
-  <div style="background:var(--orange);padding:20px;flex-shrink:0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><i class="ti ti-ambulance" style="font-size:28px;color:#fff" aria-hidden="true"></i><p style="color:#fff;font-size:20px;font-weight:500">Dispatch ambulance</p></div>
-    <p style="color:rgba(255,255,255,0.85);font-size:13px">An ambulance is being requested. Stay with the person.</p>
-  </div>
-  <div class="scroll-content" style="padding:16px">
-    <div style="background:#faece7;border-radius:12px;padding:14px;margin-bottom:14px;border-left:3px solid var(--orange)">
-      <p style="font-size:13px;font-weight:500;color:#993c1d;margin-bottom:10px">They are conscious — do this now:</p>
-      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
-        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">1</div>
-        <p style="font-size:13px;color:#555;line-height:1.5">Help them sit or lie down in a comfortable position. Do not let them walk around.</p>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Components</div>
+        <a href="#button" class="sidebar-link">Button</a>
+        <a href="#badge" class="sidebar-link">Badge</a>
+        <a href="#input" class="sidebar-link">Input</a>
+        <a href="#card" class="sidebar-link">Card</a>
+        <a href="#alert" class="sidebar-link">Alert</a>
+        <a href="#avatar" class="sidebar-link">Avatar</a>
+        <a href="#checkbox" class="sidebar-link">Checkbox</a>
+        <a href="#switch" class="sidebar-link">Switch</a>
+        <a href="#progress" class="sidebar-link">Progress</a>
+        <a href="#skeleton" class="sidebar-link">Skeleton</a>
+        <a href="#separator" class="sidebar-link">Separator</a>
+        <a href="#tabs" class="sidebar-link">Tabs</a>
+        <a href="#table" class="sidebar-link">Table</a>
       </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
-        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">2</div>
-        <p style="font-size:13px;color:#555;line-height:1.5">Loosen any tight clothing around the neck, chest, and waist.</p>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Healthcare</div>
+        <a href="#healthcare-badges" class="sidebar-link">Status Badges</a>
       </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
-        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">3</div>
-        <p style="font-size:13px;color:#555;line-height:1.5">Do not give food, water, or any medication — even if they ask.</p>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
-        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">4</div>
-        <p style="font-size:13px;color:#555;line-height:1.5">Talk to them calmly. Tell them help is on the way. Do not leave them alone.</p>
-      </div>
-      <div style="display:flex;align-items:flex-start;gap:10px">
-        <div style="min-width:24px;height:24px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0">5</div>
-        <p style="font-size:13px;color:#555;line-height:1.5">Note the exact time symptoms started — tell this to the paramedic when they arrive.</p>
-      </div>
-    </div>
-    <div style="background:#fff3cd;border-radius:10px;padding:12px;margin-bottom:14px;border-left:3px solid #ba7517">
-      <p style="font-size:12px;color:#854f0b;line-height:1.5"><strong>Watch for:</strong> If they lose consciousness or stop breathing at any point, tap the button below immediately.</p>
-      <button style="background:var(--orange);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;margin-top:8px;width:100%" onclick="go('s-nora-cpr')">They have lost consciousness — start CPR guidance</button>
-    </div>
-    <div class="card" style="margin-bottom:12px"><p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Notifying emergency contacts</p><div class="family-member" style="border:none;padding:0"><div class="avatar" style="background:var(--green)">AC</div><div><p style="font-size:13px">Adaeze (Sister)</p><p style="font-size:11px;color:#888">+234 801 234 5678</p></div><span class="pill pill-green">Notified</span></div></div>
-    <button class="btn-primary" onclick="go('s-dispatch')">Confirm and track ambulance</button>
-    <button class="btn-outline" style="margin-top:8px">Call Neurona helpline</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Introduction -->
+      <section class="section" id="introduction">
+        <div class="intro-hero">
+          <div>
+            <h1 class="intro-title">NeuronaHealth Design System</h1>
+            <p class="intro-subtitle">A comprehensive design system for healthcare applications. Built with accessibility, consistency, and scalability in mind.</p>
+            <div class="intro-stats">
+              <div class="stat-card">
+                <div class="stat-value">46</div>
+                <div class="stat-label">Components</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">150+</div>
+                <div class="stat-label">Design Tokens</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">2</div>
+                <div class="stat-label">Theme Support</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">v2.0</div>
+                <div class="stat-label">Version</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Packages</h2>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>@neuronahealth/design-tokens</code></td>
+                  <td>1.0.0</td>
+                  <td>Brand design tokens — colors, typography, spacing, shadows, animations</td>
+                </tr>
+                <tr>
+                  <td><code>@neuronahealth/ui-components</code></td>
+                  <td>2.0.0</td>
+                  <td>46 React components built on Radix UI primitives</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Key Features</h2>
+          <div class="preview-row" style="flex-wrap: wrap;">
+            <div class="badge badge-emergency">Emergency Status</div>
+            <div class="badge badge-urgent">Urgent Status</div>
+            <div class="badge badge-routine">Routine Status</div>
+            <div class="badge badge-ai-triage">AI Triage</div>
+          </div>
+          <p style="margin-top: 16px; color: var(--muted-foreground);">
+            Healthcare-specific semantic tokens for emergency, urgent, routine, and AI triage contexts.
+          </p>
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section class="section" id="colors">
+        <h1 class="section-title">Colors</h1>
+        <p class="section-description">
+          The NeuronaHealth color system includes brand colors, semantic healthcare colors, UI semantic colors, and chart colors. All colors support both light and dark themes.
+        </p>
+
+        <!-- Brand Colors -->
+        <div class="subsection">
+          <h2 class="subsection-title">Brand Colors</h2>
+          <div class="color-row">
+            <div class="color-group">
+              <div class="color-group-title">Primary</div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #FF6B35;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Orange</div>
+                  <div class="color-pair-value">#FF6B35</div>
+                </div>
+              </div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #FFE6D8;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Orange Soft</div>
+                  <div class="color-pair-value">#FFE6D8</div>
+                </div>
+              </div>
+            </div>
+            <div class="color-group">
+              <div class="color-group-title">Secondary</div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #2E5BFF;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Blue</div>
+                  <div class="color-pair-value">#2E5BFF</div>
+                </div>
+              </div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #DDE5FF;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Blue Soft</div>
+                  <div class="color-pair-value">#DDE5FF</div>
+                </div>
+              </div>
+            </div>
+            <div class="color-group">
+              <div class="color-group-title">Success</div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #22C55E;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Green</div>
+                  <div class="color-pair-value">#22C55E</div>
+                </div>
+              </div>
+              <div class="color-pair">
+                <div class="color-pair-swatch" style="background: #D6F5E2;"></div>
+                <div class="color-pair-info">
+                  <div class="color-pair-name">Green Soft</div>
+                  <div class="color-pair-value">#D6F5E2</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accent Colors -->
+        <div class="subsection">
+          <h2 class="subsection-title">Accent Colors</h2>
+          <div class="color-grid">
+            <div class="color-card">
+              <div class="color-swatch" style="background: #8B5CF6;"></div>
+              <div class="color-info">
+                <div class="color-name">Purple</div>
+                <div class="color-value">#8B5CF6</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #ECE3FE;"></div>
+              <div class="color-info">
+                <div class="color-name">Purple Soft</div>
+                <div class="color-value">#ECE3FE</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #7DD3FC;"></div>
+              <div class="color-info">
+                <div class="color-name">Cyan</div>
+                <div class="color-value">#7DD3FC</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #FB7185;"></div>
+              <div class="color-info">
+                <div class="color-name">Coral</div>
+                <div class="color-value">#FB7185</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #F59E0B;"></div>
+              <div class="color-info">
+                <div class="color-name">Amber</div>
+                <div class="color-value">#F59E0B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Healthcare Semantic -->
+        <div class="subsection">
+          <h2 class="subsection-title">Healthcare Semantic Colors</h2>
+          <p style="margin-bottom: 16px; color: var(--muted-foreground);">
+            Purpose-built colors for healthcare contexts: emergency, urgent, routine, and AI triage statuses.
+          </p>
+          <div class="semantic-grid">
+            <div class="semantic-card">
+              <div class="semantic-header" style="background: var(--emergency-muted);">
+                <div class="semantic-icon" style="background: var(--emergency);">!</div>
+                <div class="semantic-title">Emergency</div>
+              </div>
+              <div class="semantic-body">
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #EF4444;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">emergency</div>
+                    <div class="color-pair-value">#EF4444</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #FEE2E2;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">emergency-muted</div>
+                    <div class="color-pair-value">#FEE2E2</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="semantic-card">
+              <div class="semantic-header" style="background: var(--urgent-muted);">
+                <div class="semantic-icon" style="background: var(--urgent);">⚠</div>
+                <div class="semantic-title">Urgent</div>
+              </div>
+              <div class="semantic-body">
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #F59E0B;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">urgent</div>
+                    <div class="color-pair-value">#F59E0B</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #FEF3C7;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">urgent-muted</div>
+                    <div class="color-pair-value">#FEF3C7</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="semantic-card">
+              <div class="semantic-header" style="background: var(--routine-muted);">
+                <div class="semantic-icon" style="background: var(--routine);">✓</div>
+                <div class="semantic-title">Routine</div>
+              </div>
+              <div class="semantic-body">
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #22C55E;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">routine</div>
+                    <div class="color-pair-value">#22C55E</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #DCFCE7;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">routine-muted</div>
+                    <div class="color-pair-value">#DCFCE7</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="semantic-card">
+              <div class="semantic-header" style="background: var(--ai-triage-muted);">
+                <div class="semantic-icon" style="background: var(--ai-triage);">AI</div>
+                <div class="semantic-title">AI Triage</div>
+              </div>
+              <div class="semantic-body">
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #8B5CF6;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">ai-triage</div>
+                    <div class="color-pair-value">#8B5CF6</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: #EDE9FE;"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">ai-triage-muted</div>
+                    <div class="color-pair-value">#EDE9FE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UI Semantic -->
+        <div class="subsection">
+          <h2 class="subsection-title">UI Semantic Colors</h2>
+          <p style="margin-bottom: 16px; color: var(--muted-foreground);">
+            Core UI colors for backgrounds, foregrounds, borders, and interactive states. Toggle the theme to see dark mode values.
+          </p>
+          <div class="color-row">
+            <div class="color-group" style="grid-column: span 3;">
+              <div class="color-group-title">Background & Foreground</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;">
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--background); border: 1px solid var(--border);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">background</div>
+                    <div class="color-pair-value" id="bg-value">#FFFFFF</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--foreground);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">foreground</div>
+                    <div class="color-pair-value" id="fg-value">#0F1117</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--card); border: 1px solid var(--border);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">card</div>
+                    <div class="color-pair-value" id="card-value">#FFFFFF</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--primary);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">primary</div>
+                    <div class="color-pair-value" id="primary-value">#2E5BFF</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--secondary);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">secondary</div>
+                    <div class="color-pair-value" id="secondary-value">#FAF8F5</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--muted);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">muted</div>
+                    <div class="color-pair-value" id="muted-value">#F1F3F7</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--accent);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">accent</div>
+                    <div class="color-pair-value" id="accent-value">#FF6B35</div>
+                  </div>
+                </div>
+                <div class="color-pair">
+                  <div class="color-pair-swatch" style="background: var(--border); border: 1px solid var(--border);"></div>
+                  <div class="color-pair-info">
+                    <div class="color-pair-name">border</div>
+                    <div class="color-pair-value" id="border-value">#ECECEC</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Colors -->
+        <div class="subsection">
+          <h2 class="subsection-title">Chart Colors</h2>
+          <div class="color-grid">
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--chart-1);"></div>
+              <div class="color-info">
+                <div class="color-name">Chart 1</div>
+                <div class="color-value" id="chart1-value">#2E5BFF</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--chart-2);"></div>
+              <div class="color-info">
+                <div class="color-name">Chart 2</div>
+                <div class="color-value" id="chart2-value">#FF6B35</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--chart-3);"></div>
+              <div class="color-info">
+                <div class="color-name">Chart 3</div>
+                <div class="color-value" id="chart3-value">#22C55E</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--chart-4);"></div>
+              <div class="color-info">
+                <div class="color-name">Chart 4</div>
+                <div class="color-value" id="chart4-value">#8B5CF6</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: var(--chart-5);"></div>
+              <div class="color-info">
+                <div class="color-name">Chart 5</div>
+                <div class="color-value" id="chart5-value">#F59E0B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section class="section" id="typography">
+        <h1 class="section-title">Typography</h1>
+        <p class="section-description">
+          NeuronaHealth uses Inter for body text and Sora for display/heading text. JetBrains Mono is available for code.
+        </p>
+
+        <!-- Font Families -->
+        <div class="subsection">
+          <h2 class="subsection-title">Font Families</h2>
+          <div class="typography-sample">
+            <div class="font-sample">
+              <div class="font-name">Sans (Body)</div>
+              <div class="font-preview" style="font-family: var(--font-sans);">
+                Inter — The quick brown fox jumps over the lazy dog
+              </div>
+            </div>
+            <div class="font-sample">
+              <div class="font-name">Display (Headings)</div>
+              <div class="font-preview" style="font-family: var(--font-display);">
+                Sora — The quick brown fox jumps over the lazy dog
+              </div>
+            </div>
+            <div class="font-sample">
+              <div class="font-name">Mono (Code)</div>
+              <div class="font-preview" style="font-family: var(--font-mono);">
+                JetBrains Mono — const hello = "world";
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Font Sizes -->
+        <div class="subsection">
+          <h2 class="subsection-title">Font Sizes</h2>
+          <div class="size-grid">
+            <div class="size-card">
+              <div class="size-label">2xs</div>
+              <div class="size-value">0.625rem / 10px</div>
+              <div style="font-size: 0.625rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">xs</div>
+              <div class="size-value">0.75rem / 12px</div>
+              <div style="font-size: 0.75rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">sm</div>
+              <div class="size-value">0.875rem / 14px</div>
+              <div style="font-size: 0.875rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">base</div>
+              <div class="size-value">1rem / 16px</div>
+              <div style="font-size: 1rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">lg</div>
+              <div class="size-value">1.125rem / 18px</div>
+              <div style="font-size: 1.125rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">xl</div>
+              <div class="size-value">1.25rem / 20px</div>
+              <div style="font-size: 1.25rem;">Sample text</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">2xl</div>
+              <div class="size-value">1.5rem / 24px</div>
+              <div style="font-size: 1.5rem;">Sample</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">3xl</div>
+              <div class="size-value">1.875rem / 30px</div>
+              <div style="font-size: 1.875rem;">Sample</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">4xl</div>
+              <div class="size-value">2.25rem / 36px</div>
+              <div style="font-size: 2.25rem;">Sample</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">5xl</div>
+              <div class="size-value">3rem / 48px</div>
+              <div style="font-size: 3rem;">Sample</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">6xl</div>
+              <div class="size-value">3.75rem / 60px</div>
+              <div style="font-size: 3.75rem;">Sample</div>
+            </div>
+            <div class="size-card">
+              <div class="size-label">7xl</div>
+              <div class="size-value">4.5rem / 72px</div>
+              <div style="font-size: 4.5rem;">Sample</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Font Weights -->
+        <div class="subsection">
+          <h2 class="subsection-title">Font Weights</h2>
+          <div class="typography-sample">
+            <div style="font-weight: 100; margin-bottom: 12px;">Thin (100) — The quick brown fox</div>
+            <div style="font-weight: 200; margin-bottom: 12px;">Extra Light (200) — The quick brown fox</div>
+            <div style="font-weight: 300; margin-bottom: 12px;">Light (300) — The quick brown fox</div>
+            <div style="font-weight: 400; margin-bottom: 12px;">Normal (400) — The quick brown fox</div>
+            <div style="font-weight: 500; margin-bottom: 12px;">Medium (500) — The quick brown fox</div>
+            <div style="font-weight: 600; margin-bottom: 12px;">Semibold (600) — The quick brown fox</div>
+            <div style="font-weight: 700; margin-bottom: 12px;">Bold (700) — The quick brown fox</div>
+            <div style="font-weight: 800; margin-bottom: 12px;">Extra Bold (800) — The quick brown fox</div>
+            <div style="font-weight: 900;">Black (900) — The quick brown fox</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spacing -->
+      <section class="section" id="spacing">
+        <h1 class="section-title">Spacing</h1>
+        <p class="section-description">
+          A consistent spacing scale based on 4px increments. Used for margins, padding, and gaps.
+        </p>
+        <div class="spacing-grid">
+          <div class="spacing-item">
+            <div class="spacing-label">0.5</div>
+            <div class="spacing-value">0.125rem / 2px</div>
+            <div class="spacing-bar" style="width: 2px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">1</div>
+            <div class="spacing-value">0.25rem / 4px</div>
+            <div class="spacing-bar" style="width: 4px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">2</div>
+            <div class="spacing-value">0.5rem / 8px</div>
+            <div class="spacing-bar" style="width: 8px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">3</div>
+            <div class="spacing-value">0.75rem / 12px</div>
+            <div class="spacing-bar" style="width: 12px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">4</div>
+            <div class="spacing-value">1rem / 16px</div>
+            <div class="spacing-bar" style="width: 16px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">6</div>
+            <div class="spacing-value">1.5rem / 24px</div>
+            <div class="spacing-bar" style="width: 24px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">8</div>
+            <div class="spacing-value">2rem / 32px</div>
+            <div class="spacing-bar" style="width: 32px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">12</div>
+            <div class="spacing-value">3rem / 48px</div>
+            <div class="spacing-bar" style="width: 48px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">16</div>
+            <div class="spacing-value">4rem / 64px</div>
+            <div class="spacing-bar" style="width: 64px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">20</div>
+            <div class="spacing-value">5rem / 80px</div>
+            <div class="spacing-bar" style="width: 80px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">24</div>
+            <div class="spacing-value">6rem / 96px</div>
+            <div class="spacing-bar" style="width: 96px;"></div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-label">32</div>
+            <div class="spacing-value">8rem / 128px</div>
+            <div class="spacing-bar" style="width: 128px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Border Radius -->
+      <section class="section" id="radii">
+        <h1 class="section-title">Border Radius</h1>
+        <p class="section-description">
+          Border radius tokens for consistent corner rounding across the design system.
+        </p>
+        <div class="radius-grid">
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0;"></div>
+            <div class="radius-label">none</div>
+            <div class="radius-value">0</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0.125rem;"></div>
+            <div class="radius-label">sm</div>
+            <div class="radius-value">0.125rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0.25rem;"></div>
+            <div class="radius-label">default</div>
+            <div class="radius-value">0.25rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0.375rem;"></div>
+            <div class="radius-label">md</div>
+            <div class="radius-value">0.375rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0.5rem;"></div>
+            <div class="radius-label">lg</div>
+            <div class="radius-value">0.5rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 0.75rem;"></div>
+            <div class="radius-label">xl</div>
+            <div class="radius-value">0.75rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 1rem;"></div>
+            <div class="radius-label">2xl</div>
+            <div class="radius-value">1rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 1.5rem;"></div>
+            <div class="radius-label">3xl</div>
+            <div class="radius-value">1.5rem</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-preview" style="border-radius: 9999px;"></div>
+            <div class="radius-label">full</div>
+            <div class="radius-value">9999px</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shadows -->
+      <section class="section" id="shadows">
+        <h1 class="section-title">Shadows</h1>
+        <p class="section-description">
+          Elevation and shadow tokens for creating visual hierarchy and depth.
+        </p>
+        <div class="shadow-grid">
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 1px 2px 0 rgb(15 17 23 / 0.05);"></div>
+            <div class="shadow-label">sm</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 1px 3px 0 rgb(15 17 23 / 0.1), 0 1px 2px -1px rgb(15 17 23 / 0.1);"></div>
+            <div class="shadow-label">default</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 4px 6px -1px rgb(15 17 23 / 0.1), 0 2px 4px -2px rgb(15 17 23 / 0.1);"></div>
+            <div class="shadow-label">md</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 10px 15px -3px rgb(15 17 23 / 0.1), 0 4px 6px -4px rgb(15 17 23 / 0.1);"></div>
+            <div class="shadow-label">lg</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 20px 25px -5px rgb(15 17 23 / 0.1), 0 8px 10px -6px rgb(15 17 23 / 0.1);"></div>
+            <div class="shadow-label">xl</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 25px 50px -12px rgb(15 17 23 / 0.25);"></div>
+            <div class="shadow-label">2xl</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 18px 40px -22px rgba(15, 17, 23, 0.18);"></div>
+            <div class="shadow-label">card</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 24px 60px -20px rgba(46, 91, 255, 0.18), 0 8px 24px -12px rgba(15, 17, 23, 0.08);"></div>
+            <div class="shadow-label">soft</div>
+          </div>
+          <div class="shadow-item">
+            <div class="shadow-preview" style="box-shadow: 0 0 20px rgba(46, 91, 255, 0.3), 0 0 60px rgba(46, 91, 255, 0.12);"></div>
+            <div class="shadow-label">glow-primary</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animations -->
+      <section class="section" id="animations">
+        <h1 class="section-title">Animations</h1>
+        <p class="section-description">
+          Animation durations, easings, and keyframe presets for consistent motion design.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Durations</h2>
+          <div class="preview-card">
+            <div class="preview-row" style="flex-wrap: wrap; gap: 24px;">
+              <div>
+                <div style="font-size: 0.875rem; color: var(--muted-foreground);">75ms</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem;">duration-75</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; color: var(--muted-foreground);">150ms</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem;">duration-150</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; color: var(--muted-foreground);">200ms</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem;">duration-200</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; color: var(--muted-foreground);">300ms</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem;">duration-300</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; color: var(--muted-foreground);">500ms</div>
+                <div style="font-family: var(--font-mono); font-size: 0.75rem;">duration-500</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Animation Presets</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div>
+                <div style="font-size: 0.875rem; margin-bottom: 8px;">fade-in</div>
+                <div style="padding: 16px; background: var(--primary); color: white; border-radius: var(--radius-md); animation: fade-in 0.3s ease-out;">Fade In Animation</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; margin-bottom: 8px;">slide-in-up</div>
+                <div style="padding: 16px; background: var(--accent); color: white; border-radius: var(--radius-md); animation: slide-in-up 0.4s ease-out;">Slide In Up Animation</div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; margin-bottom: 8px;">shimmer (loading state)</div>
+                <div style="height: 20px; background: linear-gradient(90deg, var(--muted) 25%, var(--surface) 50%, var(--muted) 75%); background-size: 200% 100%; animation: shimmer 2s linear infinite; border-radius: var(--radius-md);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Button Component -->
+      <section class="component-section" id="button">
+        <div class="component-header">
+          <h1 class="component-title">Button</h1>
+          <span class="component-badge">46 components</span>
+        </div>
+        <p class="component-description">
+          Buttons trigger actions. Use variants to indicate different types of actions.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Variants</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <button class="btn btn-default">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-outline">Outline</button>
+              <button class="btn btn-ghost">Ghost</button>
+              <button class="btn btn-destructive">Destructive</button>
+              <button class="btn btn-link">Link</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Sizes</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <button class="btn btn-default btn-sm">Small</button>
+              <button class="btn btn-default">Default</button>
+              <button class="btn btn-default btn-lg">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">States</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <button class="btn btn-default">Default</button>
+              <button class="btn btn-default" disabled>Disabled</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Badge Component -->
+      <section class="component-section" id="badge">
+        <div class="component-header">
+          <h1 class="component-title">Badge</h1>
+        </div>
+        <p class="component-description">
+          Badges display short status descriptors.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Variants</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <span class="badge badge-default">Default</span>
+              <span class="badge badge-secondary">Secondary</span>
+              <span class="badge badge-destructive">Destructive</span>
+              <span class="badge badge-outline">Outline</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Healthcare Badges -->
+      <section class="component-section" id="healthcare-badges">
+        <div class="component-header">
+          <h1 class="component-title">Healthcare Status Badges</h1>
+        </div>
+        <p class="component-description">
+          Specialized badges for healthcare contexts indicating patient urgency levels.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Status Variants</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <span class="badge badge-emergency">Emergency</span>
+              <span class="badge badge-urgent">Urgent</span>
+              <span class="badge badge-routine">Routine</span>
+              <span class="badge badge-ai-triage">AI Triage</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Input Component -->
+      <section class="component-section" id="input">
+        <div class="component-header">
+          <h1 class="component-title">Input</h1>
+        </div>
+        <p class="component-description">
+          Text inputs allow users to enter and edit text.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <input type="text" class="input" placeholder="Enter your email">
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">States</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <input type="text" class="input" placeholder="Default input">
+              <input type="text" class="input" placeholder="Disabled input" disabled>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Component -->
+      <section class="component-section" id="card">
+        <div class="component-header">
+          <h1 class="component-title">Card</h1>
+        </div>
+        <p class="component-description">
+          Cards group related content and actions.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card" style="padding: 0;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Card Title</h3>
+                <p class="card-description">Card description text</p>
+              </div>
+              <div class="card-content">
+                <p>This is the card content area. Cards can contain any type of content including text, images, and actions.</p>
+              </div>
+              <div class="card-footer">
+                <button class="btn btn-outline btn-sm">Cancel</button>
+                <button class="btn btn-default btn-sm">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alert Component -->
+      <section class="component-section" id="alert">
+        <div class="component-header">
+          <h1 class="component-title">Alert</h1>
+        </div>
+        <p class="component-description">
+          Alerts display important messages to users.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Variants</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div class="alert">
+                <div class="alert-title">Default Alert</div>
+                <div class="alert-description">This is a default alert message.</div>
+              </div>
+              <div class="alert alert-destructive">
+                <div class="alert-title">Error</div>
+                <div class="alert-description">Something went wrong. Please try again.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Avatar Component -->
+      <section class="component-section" id="avatar">
+        <div class="component-header">
+          <h1 class="component-title">Avatar</h1>
+        </div>
+        <p class="component-description">
+          Avatars represent users or entities.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Sizes</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <div class="avatar avatar-sm">JD</div>
+              <div class="avatar avatar-md">JD</div>
+              <div class="avatar avatar-lg">JD</div>
+              <div class="avatar avatar-xl">JD</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkbox Component -->
+      <section class="component-section" id="checkbox">
+        <div class="component-header">
+          <h1 class="component-title">Checkbox</h1>
+        </div>
+        <p class="component-description">
+          Checkboxes allow users to select multiple options.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="checkbox-wrapper">
+              <input type="checkbox" class="checkbox" id="check1" checked>
+              <label for="check1">Checked option</label>
+            </div>
+            <div class="checkbox-wrapper" style="margin-top: 8px;">
+              <input type="checkbox" class="checkbox" id="check2">
+              <label for="check2">Unchecked option</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Switch Component -->
+      <section class="component-section" id="switch">
+        <div class="component-header">
+          <h1 class="component-title">Switch</h1>
+        </div>
+        <p class="component-description">
+          Switches toggle the state of a single setting.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <div class="switch" onclick="this.classList.toggle('active')"></div>
+              <span>Toggle setting</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Component -->
+      <section class="component-section" id="progress">
+        <div class="component-header">
+          <h1 class="component-title">Progress</h1>
+        </div>
+        <p class="component-description">
+          Progress bars show completion status.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">25%</div>
+                <div class="progress"><div class="progress-bar" style="width: 25%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">50%</div>
+                <div class="progress"><div class="progress-bar" style="width: 50%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">75%</div>
+                <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skeleton Component -->
+      <section class="component-section" id="skeleton">
+        <div class="component-header">
+          <h1 class="component-title">Skeleton</h1>
+        </div>
+        <p class="component-description">
+          Skeletons show placeholder content while loading.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div class="skeleton" style="height: 16px; width: 200px;"></div>
+              <div class="skeleton" style="height: 12px; width: 160px;"></div>
+              <div class="skeleton" style="height: 12px; width: 180px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separator Component -->
+      <section class="component-section" id="separator">
+        <div class="component-header">
+          <h1 class="component-title">Separator</h1>
+        </div>
+        <p class="component-description">
+          Separators divide content sections.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div>Content above</div>
+            <div class="separator"></div>
+            <div>Content below</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabs Component -->
+      <section class="component-section" id="tabs">
+        <div class="component-header">
+          <h1 class="component-title">Tabs</h1>
+        </div>
+        <p class="component-description">
+          Tabs organize content into separate views.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="tabs">
+              <button class="tab active">Account</button>
+              <button class="tab">Password</button>
+              <button class="tab">Settings</button>
+            </div>
+            <div style="padding: 24px 0;">Tab content area</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table Component -->
+      <section class="component-section" id="table">
+        <div class="component-header">
+          <h1 class="component-title">Table</h1>
+        </div>
+        <p class="component-description">
+          Tables display data in rows and columns.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <div class="table-wrapper">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>John Smith</td>
+                    <td><span class="badge badge-routine">Active</span></td>
+                    <td>2024-01-15</td>
+                  </tr>
+                  <tr>
+                    <td>Jane Doe</td>
+                    <td><span class="badge badge-urgent">Pending</span></td>
+                    <td>2024-01-14</td>
+                  </tr>
+                  <tr>
+                    <td>Bob Wilson</td>
+                    <td><span class="badge badge-emergency">Inactive</span></td>
+                    <td>2024-01-13</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Component List -->
+      <section class="section" id="components-full">
+        <h1 class="section-title">All Components</h1>
+        <p class="section-description">
+          Complete list of 46 components in the NeuronaHealth UI system.
+        </p>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Description</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Accordion</td><td>Vertically stacked interactive panels</td><td>Disclosure</td></tr>
+              <tr><td>Alert Dialog</td><td>Modal dialog for critical actions</td><td>Overlay</td></tr>
+              <tr><td>Alert</td><td>Displays important messages</td><td>Feedback</td></tr>
+              <tr><td>Aspect Ratio</td><td>Constrains content to a ratio</td><td>Layout</td></tr>
+              <tr><td>Avatar</td><td>Represents users or entities</td><td>Data Display</td></tr>
+              <tr><td>Badge</td><td>Short status descriptors</td><td>Data Display</td></tr>
+              <tr><td>Breadcrumb</td><td>Navigation path indicator</td><td>Navigation</td></tr>
+              <tr><td>Button</td><td>Triggers actions</td><td>Form</td></tr>
+              <tr><td>Calendar</td><td>Date selection widget</td><td>Form</td></tr>
+              <tr><td>Card</td><td>Groups related content</td><td>Layout</td></tr>
+              <tr><td>Carousel</td><td>Slides through content</td><td>Data Display</td></tr>
+              <tr><td>Chart</td><td>Data visualization</td><td>Data Display</td></tr>
+              <tr><td>Checkbox</td><td>Multi-select input</td><td>Form</td></tr>
+              <tr><td>Collapsible</td><td>Toggle content visibility</td><td>Disclosure</td></tr>
+              <tr><td>Command</td><td>Command palette menu</td><td>Overlay</td></tr>
+              <tr><td>Context Menu</td><td>Right-click menu</td><td>Overlay</td></tr>
+              <tr><td>Dialog</td><td>Modal dialog window</td><td>Overlay</td></tr>
+              <tr><td>Drawer</td><td>Side panel drawer</td><td>Overlay</td></tr>
+              <tr><td>Dropdown Menu</td><td>Dropdown action menu</td><td>Overlay</td></tr>
+              <tr><td>Form</td><td>Form handling with validation</td><td>Form</td></tr>
+              <tr><td>Hover Card</td><td>Card that appears on hover</td><td>Overlay</td></tr>
+              <tr><td>Input OTP</td><td>One-time password input</td><td>Form</td></tr>
+              <tr><td>Input</td><td>Text input field</td><td>Form</td></tr>
+              <tr><td>Label</td><td>Form field label</td><td>Form</td></tr>
+              <tr><td>Menubar</td><td>Horizontal menu bar</td><td>Navigation</td></tr>
+              <tr><td>Navigation Menu</td><td>Complex navigation</td><td>Navigation</td></tr>
+              <tr><td>Pagination</td><td>Page navigation</td><td>Navigation</td></tr>
+              <tr><td>Popover</td><td>Floating content panel</td><td>Overlay</td></tr>
+              <tr><td>Progress</td><td>Progress indicator</td><td>Feedback</td></tr>
+              <tr><td>Radio Group</td><td>Single selection group</td><td>Form</td></tr>
+              <tr><td>Resizable</td><td>Resizable panels</td><td>Layout</td></tr>
+              <tr><td>Scroll Area</td><td>Custom scrollable area</td><td>Layout</td></tr>
+              <tr><td>Select</td><td>Dropdown selection</td><td>Form</td></tr>
+              <tr><td>Separator</td><td>Visual divider</td><td>Layout</td></tr>
+              <tr><td>Sheet</td><td>Side panel overlay</td><td>Overlay</td></tr>
+              <tr><td>Sidebar</td><td>App sidebar layout</td><td>Navigation</td></tr>
+              <tr><td>Skeleton</td><td>Loading placeholder</td><td>Feedback</td></tr>
+              <tr><td>Slider</td><td>Range input slider</td><td>Form</td></tr>
+              <tr><td>Sonner</td><td>Toast notifications</td><td>Feedback</td></tr>
+              <tr><td>Switch</td><td>Toggle switch</td><td>Form</td></tr>
+              <tr><td>Table</td><td>Data table</td><td>Data Display</td></tr>
+              <tr><td>Tabs</td><td>Tabbed content</td><td>Navigation</td></tr>
+              <tr><td>Textarea</td><td>Multi-line text input</td><td>Form</td></tr>
+              <tr><td>Toggle Group</td><td>Toggle button group</td><td>Form</td></tr>
+              <tr><td>Toggle</td><td>Two-state button</td><td>Form</td></tr>
+              <tr><td>Tooltip</td><td>Hover information</td><td>Overlay</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer style="padding: 48px 0; border-top: 1px solid var(--border); margin-top: 64px;">
+        <div style="text-align: center; color: var(--muted-foreground);">
+          <p style="font-size: 0.875rem;">
+            NeuronaHealth Design System v2.0 —
+            <span style="color: var(--brand-orange);">design-tokens</span>@1.0.0 —
+            <span style="color: var(--brand-blue);">ui-components</span>@2.0.0
+          </p>
+          <p style="font-size: 0.75rem; margin-top: 8px;">
+            Last updated: June 2026
+          </p>
+        </div>
+      </footer>
+    </main>
   </div>
-</div>
 
-<!-- SCREEN: Nora — CPR (Unconscious) -->
-<div class="screen" id="s-nora-cpr">
-  <div style="background:#8B0000;padding:16px;flex-shrink:0">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <i class="ti ti-heart-broken" style="font-size:24px;color:#fff" aria-hidden="true"></i>
-        <p style="color:#fff;font-size:18px;font-weight:500">Start CPR now</p>
-      </div>
-      <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:4px 10px;text-align:center">
-        <p style="color:#fff;font-size:10px">Ambulance</p>
-        <p style="color:#fff;font-size:14px;font-weight:500">~8 mins</p>
-      </div>
-    </div>
-    <p style="color:rgba(255,255,255,0.85);font-size:13px">Ambulance dispatched. Follow these steps until it arrives.</p>
-  </div>
-  <div class="scroll-content" style="padding:16px;background:#f8f8f8">
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const html = document.documentElement;
 
-    <div style="background:#fff;border:1.5px solid #8B0000;border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;background:#8B0000;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">1</div>
-        <p style="font-size:14px;font-weight:500;color:#8B0000">Check they are safe</p>
-      </div>
-      <p style="font-size:13px;color:#555;line-height:1.6">Shout loudly: <strong>"Are you okay?"</strong> and tap their shoulders firmly. If no response, shout for help — ask anyone nearby to come and assist.</p>
-    </div>
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light';
+      }
 
-    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">2</div>
-        <p style="font-size:14px;font-weight:500;color:var(--navy)">Open the airway</p>
-      </div>
-      <p style="font-size:13px;color:#555;line-height:1.6">Tilt their head back gently by placing one hand on their forehead and lifting the chin with two fingers. Look, listen, and feel for breathing for no more than 10 seconds.</p>
-      <div style="background:#faece7;border-radius:8px;padding:8px;margin-top:8px"><p style="font-size:12px;color:#993c1d;font-weight:500">If they are not breathing normally — start chest compressions immediately.</p></div>
-    </div>
-
-    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">3</div>
-        <p style="font-size:14px;font-weight:500;color:var(--navy)">Chest compressions</p>
-      </div>
-      <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px">Place the heel of your hand on the centre of their chest (lower half of the breastbone). Place your other hand on top and interlock your fingers. Keep your arms straight.</p>
-      <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px">Push down <strong>5–6cm hard and fast.</strong> Allow the chest to fully rise between compressions.</p>
-      <div style="background:#e1f5ee;border-radius:12px;padding:12px;text-align:center">
-        <p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px">Do 30 compressions</p>
-        <div id="cpr-counter" style="font-size:48px;font-weight:500;color:var(--green)">30</div>
-        <p style="font-size:12px;color:#888;margin-top:4px">Press to count down</p>
-        <button onclick="startCPR()" style="background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;cursor:pointer;margin-top:8px;width:100%">Start counting</button>
-      </div>
-    </div>
-
-    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">4</div>
-        <p style="font-size:14px;font-weight:500;color:var(--navy)">Rescue breaths</p>
-      </div>
-      <p style="font-size:13px;color:#555;line-height:1.6">After 30 compressions — tilt the head back, pinch the nose shut, and give 2 rescue breaths. Each breath should last about 1 second and make the chest rise.</p>
-      <div style="background:#faece7;border-radius:8px;padding:8px;margin-top:8px"><p style="font-size:12px;color:#993c1d">If you are not trained in rescue breaths or uncomfortable doing them — continue chest compressions only. Compression-only CPR is still effective.</p></div>
-    </div>
-
-    <div style="background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div style="width:28px;height:28px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0">5</div>
-        <p style="font-size:14px;font-weight:500;color:var(--navy)">Keep going</p>
-      </div>
-      <p style="font-size:13px;color:#555;line-height:1.6">Continue the cycle of 30 compressions and 2 breaths. Do not stop until the ambulance arrives, the person starts breathing normally, or you are too exhausted to continue — then ask someone else to take over.</p>
-    </div>
-
-    <div style="background:var(--navy);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center">
-      <p style="color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:4px">You are doing the right thing.</p>
-      <p style="color:#fff;font-size:14px;font-weight:500">Help is on the way. Do not stop.</p>
-    </div>
-
-    <div class="card" style="margin-bottom:12px"><p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:8px">Emergency contacts notified</p><div class="family-member" style="border:none;padding:0"><div class="avatar" style="background:var(--green)">AC</div><div><p style="font-size:13px">Adaeze (Sister)</p><p style="font-size:11px;color:#888">+234 801 234 5678</p></div><span class="pill pill-green">Notified</span></div></div>
-    <button style="width:100%;background:#8B0000;color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:500;cursor:pointer" onclick="go('s-dispatch')">Track ambulance location</button>
-    <button class="btn-outline" style="margin-top:8px">Call Neurona helpline</button>
-  </div>
-</div>
-
-<!-- SCREEN: Nora — A&E -->
-<div class="screen" id="s-nora-aande">
-  <div style="background:#ba7517;padding:20px;flex-shrink:0">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><i class="ti ti-building-hospital" style="font-size:28px;color:#fff" aria-hidden="true"></i><p style="color:#fff;font-size:20px;font-weight:500">Go to A&E today</p></div>
-    <p style="color:rgba(255,255,255,0.85);font-size:14px">This needs urgent assessment. Go to the nearest A&E now.</p>
-  </div>
-  <div class="scroll-content" style="padding:16px">
-    <div class="card"><p style="font-size:13px;font-weight:500;margin-bottom:10px">Nearest A&E — Lagos</p><div style="margin-bottom:8px;padding-bottom:8px;border-bottom:0.5px solid var(--border)"><p style="font-size:13px;font-weight:500">Lagos Island General Hospital</p><p style="font-size:12px;color:#888">1.2km · Broad Street, Lagos Island</p></div><div><p style="font-size:13px;font-weight:500">LUTH Emergency</p><p style="font-size:12px;color:#888">3.4km · Idi-Araba, Surulere</p></div></div>
-    <button class="btn-primary">Get directions</button>
-    <button class="btn-outline" onclick="go('s-dispatch')" style="margin-top:8px">Request ambulance instead</button>
-  </div>
-</div>
-
-<!-- SCREEN: Dispatch -->
-<div class="screen" id="s-dispatch">
-  <div class="status-bar"><span>9:41</span><span>Request</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Request ambulance</h2></div>
-  <div class="scroll-content" style="padding:16px">
-    <div class="map-placeholder"><i class="ti ti-map-pin" style="font-size:28px" aria-hidden="true"></i><p style="font-size:13px">Lekki Phase 1, Lagos</p><p style="font-size:11px;color:#0f6e56;opacity:0.7">Tap to adjust location</p></div>
-    <div style="margin-top:16px"><p class="section-title">Location</p><input type="text" value="20 Babatunde Kuboye St, Lekki Phase 1"></div>
-    <div style="margin-top:14px"><p class="section-title">Who is this for?</p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--green);background:#e1f5ee;color:var(--green);font-size:13px;cursor:pointer">Myself</button><button style="flex:1;padding:10px;border-radius:10px;border:0.5px solid var(--border);background:#fff;color:#555;font-size:13px;cursor:pointer">Someone else</button></div></div>
-    <div style="margin-top:14px"><p class="section-title">Ambulance type</p><div style="display:flex;gap:8px"><button style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--green);background:#e1f5ee;color:var(--green);font-size:13px;cursor:pointer">Basic (BLS)</button><button style="flex:1;padding:10px;border-radius:10px;border:0.5px solid var(--border);background:#fff;color:#555;font-size:13px;cursor:pointer">Advanced (ALS)</button></div></div>
-    <div class="card" style="margin-top:14px;background:#faece7;border:none"><div style="display:flex;justify-content:space-between"><p style="font-size:13px;color:#555">Estimated cost</p><p style="font-size:15px;font-weight:500;color:var(--navy)">&#8358;10,000</p></div><p style="font-size:11px;color:#888;margin-top:4px">Subscribe to pre-pay and save</p></div>
-    <button class="btn-orange" onclick="go('s-tracking')" style="margin-top:4px">Confirm and dispatch</button>
-  </div>
-</div>
-
-<!-- SCREEN: Tracking -->
-<div class="screen" id="s-tracking">
-  <div class="status-bar" style="background:var(--orange)"><span style="color:#fff">9:41</span><span style="color:#fff;font-weight:500">Ambulance dispatched</span><span style="color:#fff"><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="scroll-content">
-    <div style="background:#e8f4f1;height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;border-bottom:0.5px solid #9fd5c4"><i class="ti ti-ambulance" style="font-size:32px;color:var(--orange)" aria-hidden="true"></i><p style="font-size:13px;color:#0f6e56">Live tracking active</p></div>
-    <div style="padding:16px">
-      <div style="background:var(--orange);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px"><i class="ti ti-clock" style="font-size:24px;color:#fff" aria-hidden="true"></i><div><p style="color:#fff;font-size:20px;font-weight:500">8 mins away</p><p style="color:rgba(255,255,255,0.8);font-size:13px">Arriving at Lekki Phase 1</p></div></div>
-      <div class="card" style="margin-bottom:12px"><p style="font-size:12px;color:#888;margin-bottom:8px">Provider</p><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="background:var(--green)">EM</div><div style="flex:1"><p style="font-size:13px;font-weight:500">Eight Medical</p><p style="font-size:11px;color:#888">BLS · LND 452 HG</p></div><div style="display:flex;gap:4px;align-items:center"><i class="ti ti-star-filled" style="font-size:13px;color:#ef9f27" aria-hidden="true"></i><span style="font-size:13px;font-weight:500">4.8</span></div></div></div>
-      <div class="card" style="margin-bottom:12px"><p style="font-size:12px;color:#888;margin-bottom:8px">Status</p><div class="dispatch-status"><div class="status-dot" style="background:var(--green)"></div><p style="font-size:13px;font-weight:500;color:var(--green)">En route to you</p></div><div class="dispatch-status"><div class="status-dot" style="background:#ddd"></div><p style="font-size:13px;color:#aaa">On scene</p></div><div class="dispatch-status"><div class="status-dot" style="background:#ddd"></div><p style="font-size:13px;color:#aaa">En route to hospital</p></div></div>
-      <div style="display:flex;gap:8px"><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:12px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-phone" aria-hidden="true"></i> Call dispatcher</button><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:12px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-share" aria-hidden="true"></i> Share location</button></div>
-    </div>
-  </div>
-</div>
-
-<!-- SCREEN: Health -->
-<div class="screen" id="s-health">
-  <div class="status-bar"><span>9:41</span><span>Health</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2 style="flex:1">Health monitoring</h2><i class="ti ti-plus" aria-label="add reading" style="cursor:pointer"></i></div>
-  <div class="scroll-content" style="padding:16px">
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><p style="font-size:14px;font-weight:500">Blood pressure</p><p style="font-size:11px;color:#888">Last 7 days</p></div><span class="pill pill-green">Normal</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green)">118/76</div><div class="metric-label">Today</div></div><div class="metric-card"><div class="metric-val">121/78</div><div class="metric-label">Yesterday</div></div></div><div style="height:60px;background:var(--grey);border-radius:8px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#aaa">Trend chart</div><button style="width:100%;background:transparent;border:0.5px solid var(--green);color:var(--green);border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">Log new reading</button></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><p style="font-size:14px;font-weight:500">Blood sugar</p><p style="font-size:11px;color:#888">mmol/L</p></div><span class="pill pill-green">Normal</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green)">5.4</div><div class="metric-label">Fasting</div></div><div class="metric-card"><div class="metric-val">7.1</div><div class="metric-label">Post-meal</div></div></div><button style="width:100%;background:transparent;border:0.5px solid var(--green);color:var(--green);border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">Log new reading</button></div>
-    <div class="card"><p style="font-size:14px;font-weight:500;margin-bottom:8px">Medications</p><div class="family-member" style="border:none;padding-bottom:8px;border-bottom:0.5px solid var(--border)"><div style="width:36px;height:36px;background:#e1f5ee;border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="ti ti-pill" style="font-size:18px;color:var(--green)" aria-hidden="true"></i></div><div><p style="font-size:13px;font-weight:500">Amlodipine 5mg</p><p style="font-size:11px;color:#888">Daily · 8:00am</p></div><span class="pill pill-green">Taken</span></div><button style="width:100%;background:transparent;border:0.5px solid var(--border);color:#555;border-radius:10px;padding:10px;font-size:13px;cursor:pointer;margin-top:10px">+ Add medication</button></div>
-  </div>
-  <div class="nav-bar">
-    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
-    <div class="nav-item active"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
-    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
-    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
-    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
-  </div>
-</div>
-
-<!-- SCREEN: Family -->
-<div class="screen" id="s-family">
-  <div class="status-bar"><span>9:41</span><span>Family</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2 style="flex:1">Family monitoring</h2><i class="ti ti-plus" style="cursor:pointer" aria-label="add member"></i></div>
-  <div class="scroll-content" style="padding:16px">
-    <div style="background:#faece7;border-radius:12px;padding:12px;margin-bottom:16px;border-left:3px solid var(--orange)"><p style="font-size:13px;font-weight:500;color:#993c1d">Alert — Mama (Okonkwo)</p><p style="font-size:12px;color:#555;margin-top:4px">BP reading of 152/94 logged 20 mins ago.</p><button style="background:var(--orange);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;margin-top:8px">Call her now</button></div>
-    <div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="avatar">MO</div><div style="flex:1"><p style="font-size:14px;font-weight:500">Mama (Okonkwo)</p><p style="font-size:11px;color:#888">Lekki Phase 1 · Hypertension</p></div><span class="pill pill-amber">Check</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--orange);font-size:16px">152/94</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val" style="font-size:16px">6.2</div><div class="metric-label">Blood sugar</div></div></div><div style="display:flex;gap:8px;margin-top:10px"><button style="flex:1;background:#fff;border:0.5px solid var(--border);border-radius:10px;padding:9px;font-size:12px;cursor:pointer">View history</button><button class="btn-orange" style="flex:1;margin-top:0;padding:9px;font-size:12px" onclick="go('s-dispatch')">Request ambulance</button></div></div>
-    <div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="avatar" style="background:var(--green)">CO</div><div style="flex:1"><p style="font-size:14px;font-weight:500">Dad (Okonkwo)</p><p style="font-size:11px;color:#888">Enugu · Heart condition</p></div><span class="pill pill-green">OK</span></div><div class="metric-row"><div class="metric-card"><div class="metric-val" style="color:var(--green);font-size:16px">124/80</div><div class="metric-label">Blood pressure</div></div><div class="metric-card"><div class="metric-val" style="font-size:16px">5.8</div><div class="metric-label">Blood sugar</div></div></div></div>
-    <button style="width:100%;background:transparent;border:0.5px dashed var(--border);color:#888;border-radius:12px;padding:14px;font-size:13px;cursor:pointer">+ Add family member</button>
-  </div>
-</div>
-
-<!-- SCREEN: Trivia -->
-<div class="screen" id="s-trivia">
-  <div class="status-bar"><span>9:41</span><span>Daily trivia</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Daily trivia</h2></div>
-  <div class="scroll-content" style="padding:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div><p style="font-size:13px;color:#888">Current streak</p><div style="display:flex;align-items:center;gap:6px"><span style="font-size:28px">🔥</span><span style="font-size:26px;font-weight:500;color:var(--orange)">7</span><span style="font-size:13px;color:#888">days</span></div></div><div style="text-align:right"><p style="font-size:13px;color:#888">Next milestone</p><p style="font-size:13px;font-weight:500;color:var(--navy)">30 days — &#8358;5,000 credit</p><div class="progress-bar" style="width:120px;margin-top:4px"><div class="progress-fill" style="width:23%"></div></div></div></div>
-    <div class="card" style="border:1.5px solid var(--green)">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="pill pill-green">Cardiac</span><div style="font-size:13px;color:#888;display:flex;align-items:center;gap:4px"><i class="ti ti-clock" style="font-size:14px" aria-hidden="true"></i> 30s</div></div>
-      <p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:16px;line-height:1.5">A person collapses in a danfo in Lagos traffic. They are not breathing. What is the FIRST thing you do?</p>
-      <button class="option-btn" id="opt1" onclick="selectAnswer(1)">Give them water to drink</button>
-      <button class="option-btn" id="opt2" onclick="selectAnswer(2)">Call out for help and start CPR</button>
-      <button class="option-btn" id="opt3" onclick="selectAnswer(3)">Wait for them to regain consciousness</button>
-      <button class="option-btn" id="opt4" onclick="selectAnswer(4)">Slap them to wake them up</button>
-    </div>
-    <div id="trivia-result" style="display:none;margin-top:12px"></div>
-    <div class="card" style="margin-top:12px;background:var(--grey);border:none"><p style="font-size:12px;color:#888;margin-bottom:8px">Family streaks</p><div class="family-member" style="border:none;padding:4px 0"><div class="avatar" style="width:28px;height:28px;font-size:11px">MO</div><p style="font-size:13px;flex:1">Mama</p><div style="display:flex;align-items:center;gap:4px"><span>🔥</span><span style="font-size:13px;font-weight:500">3</span></div></div><div class="family-member" style="border:none;padding:4px 0"><div class="avatar" style="width:28px;height:28px;font-size:11px;background:var(--green)">CO</div><p style="font-size:13px;flex:1">Dad</p><div style="display:flex;align-items:center;gap:4px"><span>🔥</span><span style="font-size:13px;font-weight:500">12</span></div></div></div>
-  </div>
-</div>
-
-<!-- SCREEN: Training -->
-<div class="screen" id="s-training">
-  <div class="status-bar"><span>9:41</span><span>Learn</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2 style="flex:1">Emergency training</h2></div>
-  <div class="scroll-content" style="padding:16px">
-    <div style="background:var(--navy);border-radius:14px;padding:14px;margin-bottom:16px"><p style="color:#fff;font-size:14px;font-weight:500;margin-bottom:4px">Your progress</p><p style="color:rgba(255,255,255,0.6);font-size:12px;margin-bottom:10px">3 of 9 modules completed</p><div class="progress-bar" style="background:rgba(255,255,255,0.2)"><div class="progress-fill" style="width:33%"></div></div></div>
-    <p class="section-title">Modules</p>
-    <div class="module-card"><div class="module-icon" style="background:#e1f5ee"><i class="ti ti-car-crash" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Road traffic accident response</p><p style="font-size:11px;color:#888;margin-top:2px">8 mins · Nigeria-specific</p></div><span class="pill pill-green">Done</span></div>
-    <div class="module-card"><div class="module-icon" style="background:#e1f5ee"><i class="ti ti-brain" style="font-size:22px;color:var(--green)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Recognising a stroke — FAST</p><p style="font-size:11px;color:#888;margin-top:2px">6 mins · Certificate</p></div><span class="pill pill-green">Done</span></div>
-    <div class="module-card" onclick="go('s-module')"><div class="module-icon" style="background:#faece7"><i class="ti ti-heart" style="font-size:22px;color:var(--orange)" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Sickle cell crisis response</p><p style="font-size:11px;color:#888;margin-top:2px">7 mins · Certificate</p></div><span class="pill pill-amber">Start</span></div>
-    <div class="module-card"><div class="module-icon" style="background:var(--grey)"><i class="ti ti-baby-carriage" style="font-size:22px;color:#888" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Maternal emergency response</p><p style="font-size:11px;color:#888;margin-top:2px">9 mins · Certificate</p></div><span class="pill" style="background:var(--grey);color:#888">Locked</span></div>
-    <div class="module-card"><div class="module-icon" style="background:var(--grey)"><i class="ti ti-pill" style="font-size:22px;color:#888" aria-hidden="true"></i></div><div style="flex:1"><p style="font-size:13px;font-weight:500">Malaria vs typhoid — when to act</p><p style="font-size:11px;color:#888;margin-top:2px">5 mins · Nigeria-specific</p></div><span class="pill" style="background:var(--grey);color:#888">Locked</span></div>
-  </div>
-  <div class="nav-bar">
-    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
-    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
-    <div class="nav-item active"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
-    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
-    <div class="nav-item" onclick="go('s-profile')"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
-  </div>
-</div>
-
-<!-- SCREEN: Module -->
-<div class="screen" id="s-module">
-  <div class="status-bar"><span>9:41</span><span>Training</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Sickle cell crisis</h2></div>
-  <div class="scroll-content">
-    <div style="background:var(--navy);height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px"><i class="ti ti-heart" style="font-size:40px;color:var(--orange)" aria-hidden="true"></i><p style="color:#fff;font-size:13px">7 minutes · Certificate on completion</p></div>
-    <div style="padding:16px">
-      <div style="display:flex;gap:8px;margin-bottom:16px"><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">4</p><p style="font-size:11px;color:#888">Sections</p></div><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">7</p><p style="font-size:11px;color:#888">Minutes</p></div><div style="flex:1;background:var(--grey);border-radius:10px;padding:10px;text-align:center"><p style="font-size:18px;font-weight:500;color:var(--navy)">5</p><p style="font-size:11px;color:#888">Questions</p></div></div>
-      <p style="font-size:14px;font-weight:500;margin-bottom:8px">What you will learn</p>
-      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">How to recognise a sickle cell crisis in Nigeria</p></div>
-      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">Immediate steps — pain management and hydration</p></div>
-      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">When to call Neurona and request an ambulance</p></div>
-      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px"><i class="ti ti-check" style="color:var(--green);font-size:16px;margin-top:1px" aria-hidden="true"></i><p style="font-size:13px;color:#555;line-height:1.5">What to tell the paramedic on arrival</p></div>
-      <button class="btn-primary">Start module</button>
-    </div>
-  </div>
-</div>
-
-<!-- SCREEN: Subscription -->
-<div class="screen" id="s-subscription">
-  <div class="status-bar"><span>9:41</span><span>Plans</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2>Choose a plan</h2></div>
-  <div class="scroll-content" style="padding:16px">
-    <p style="font-size:13px;color:#888;margin-bottom:16px">Upgrade to pre-pay your ambulance and get priority dispatch.</p>
-    <div class="card" style="margin-bottom:10px;border:1.5px solid var(--green)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><p style="font-size:15px;font-weight:500;color:var(--navy)">Individual</p><span class="pill pill-green">Most popular</span></div><p style="font-size:22px;font-weight:500;color:var(--green)">&#8358;15,000<span style="font-size:13px;color:#888;font-weight:400">/year</span></p><div style="margin:10px 0;padding:10px 0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">1 pre-paid ambulance trip per year</p></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">Priority dispatch</p></div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">Full health monitoring</p></div><div style="display:flex;align-items:center;gap:8px"><i class="ti ti-check" style="color:var(--green)" aria-hidden="true"></i><p style="font-size:13px">All training modules</p></div></div><button class="btn-primary">Select Individual</button></div>
-    <div class="card" style="margin-bottom:10px"><p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:4px">Family</p><p style="font-size:22px;font-weight:500;color:var(--navy)">&#8358;35,000<span style="font-size:13px;color:#888;font-weight:400">/year · up to 4 members</span></p><p style="font-size:12px;color:#888;margin-top:6px">2 pre-paid trips · All monitoring features</p><button class="btn-outline" style="margin-top:10px">Select Family</button></div>
-    <div class="card"><p style="font-size:15px;font-weight:500;color:var(--navy);margin-bottom:4px">Premium</p><p style="font-size:22px;font-weight:500;color:var(--navy)">&#8358;50,000<span style="font-size:13px;color:#888;font-weight:400">/year</span></p><p style="font-size:12px;color:#888;margin-top:6px">5 pre-paid trips · Priority dispatch · All features</p><button class="btn-outline" style="margin-top:10px">Select Premium</button></div>
-  </div>
-</div>
-
-<!-- SCREEN: Profile -->
-<div class="screen" id="s-profile">
-  <div class="status-bar"><span>9:41</span><span>Profile</span><span><i class="ti ti-wifi" aria-hidden="true"></i></span></div>
-  <div class="header"><h2 style="flex:1">Profile</h2></div>
-  <div class="scroll-content" style="padding:16px">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:0.5px solid var(--border)"><div class="avatar" style="width:52px;height:52px;font-size:18px;background:var(--green)">AO</div><div><p style="font-size:16px;font-weight:500">Amara Okonkwo</p><p style="font-size:12px;color:#888">+234 801 234 5678 · Lagos</p><span class="pill pill-green" style="margin-top:4px">Free plan</span></div></div>
-    <div style="background:#e1f5ee;border-radius:12px;padding:12px;margin-bottom:16px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="go('s-subscription')"><i class="ti ti-star" style="font-size:22px;color:var(--green)" aria-hidden="true"></i><div style="flex:1"><p style="font-size:13px;font-weight:500;color:var(--navy)">Upgrade your plan</p><p style="font-size:11px;color:#888">Pre-pay your ambulance from &#8358;15,000/yr</p></div><i class="ti ti-arrow-right" style="color:var(--green)" aria-hidden="true"></i></div>
-    <div class="card" style="padding:0;overflow:hidden">
-      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="go('s-profile-setup')"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-user" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Emergency profile</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
-      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="go('s-family')"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-users" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Family monitoring</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
-      <div style="padding:14px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-bell" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Notifications</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
-      <div style="padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><i class="ti ti-help" style="color:#888" aria-hidden="true"></i><p style="font-size:14px">Help and support</p></div><i class="ti ti-arrow-right" style="color:#ccc" aria-hidden="true"></i></div>
-    </div>
-    <button style="width:100%;background:transparent;border:0.5px solid #fee;color:#a32d2d;border-radius:12px;padding:13px;font-size:14px;cursor:pointer;margin-top:12px">Log out</button>
-  </div>
-  <div class="nav-bar">
-    <div class="nav-item" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
-    <div class="nav-item" onclick="go('s-health')"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><span>Health</span></div>
-    <div class="nav-item" onclick="go('s-training')"><i class="ti ti-school" aria-hidden="true"></i><span>Learn</span></div>
-    <div class="nav-item" onclick="go('s-sos-choice')"><i class="ti ti-sos" aria-hidden="true"></i><span>Emergency</span></div>
-    <div class="nav-item active"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
-  </div>
-</div>
-
-</div>
-
-<script>
-const NO_BACK = new Set(['s-welcome','s-home']);
-const history = [];
-
-function go(id){
-  const cur = document.querySelector('.screen.active');
-  if(cur) history.push(cur.id);
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const t = document.getElementById(id);
-  if(t){ t.classList.add('active'); t.scrollTop=0; }
-  const btn = document.getElementById('global-back');
-  if(NO_BACK.has(id)||history.length===0){ btn.classList.remove('visible'); }
-  else { btn.classList.add('visible'); }
-}
-
-function goBack(){
-  if(history.length===0) return;
-  const prev = history.pop();
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const t = document.getElementById(prev);
-  if(t){ t.classList.add('active'); t.scrollTop=0; }
-  const btn = document.getElementById('global-back');
-  if(NO_BACK.has(prev)||history.length===0){ btn.classList.remove('visible'); }
-  else { btn.classList.add('visible'); }
-}
-
-function startCPR(){
-  let count = 30;
-  const el = document.getElementById('cpr-counter');
-  if(!el) return;
-  el.style.color = '#E8512D';
-  const interval = setInterval(function(){
-    count--;
-    el.textContent = count;
-    if(count <= 0){
-      clearInterval(interval);
-      el.textContent = '✓';
-      el.style.color = '#22826E';
-      el.style.fontSize = '36px';
-      el.parentElement.querySelector('button').textContent = 'Done — give 2 rescue breaths';
-      el.parentElement.querySelector('button').style.background = '#22826E';
+      // Update dynamic color values
+      updateColorValues(theme);
     }
-  }, 600);
-}
 
-function selectAnswer(n){
-  const correct=2;
-  const btns=[1,2,3,4].map(i=>document.getElementById('opt'+i));
-  btns.forEach(b=>{b.style.pointerEvents='none'});
-  if(n===correct){
-    btns[n-1].style.background='#e1f5ee';btns[n-1].style.borderColor='#22826E';btns[n-1].style.color='#0f6e56';
-    document.getElementById('trivia-result').style.display='block';
-    document.getElementById('trivia-result').innerHTML='<div style="background:#e1f5ee;border-radius:12px;padding:14px;border-left:3px solid #22826E"><p style="font-size:13px;font-weight:500;color:#0f6e56">&#10003; Correct! Streak: 8 days &#128293;</p><p style="font-size:12px;color:#555;margin-top:6px;line-height:1.5">In any unconscious, non-breathing person — shout for help and start CPR immediately. Do not wait for an ambulance before starting chest compressions.</p></div>';
-  } else {
-    btns[n-1].style.background='#fcebeb';btns[n-1].style.borderColor='#e24b4a';btns[n-1].style.color='#a32d2d';
-    btns[correct-1].style.background='#e1f5ee';btns[correct-1].style.borderColor='#22826E';btns[correct-1].style.color='#0f6e56';
-    document.getElementById('trivia-result').style.display='block';
-    document.getElementById('trivia-result').innerHTML='<div style="background:#fcebeb;border-radius:12px;padding:14px;border-left:3px solid #e24b4a"><p style="font-size:13px;font-weight:500;color:#a32d2d">&#10007; Streak broken. Correct answer: Call out for help and start CPR.</p><p style="font-size:12px;color:#555;margin-top:6px;line-height:1.5">In any unconscious, non-breathing person — shout for help and start CPR immediately.</p></div>';
-  }
-}
-</script>
+    function updateColorValues(theme) {
+      const isDark = theme === 'dark';
+      document.getElementById('bg-value').textContent = isDark ? '#0B1020' : '#FFFFFF';
+      document.getElementById('fg-value').textContent = isDark ? '#F5F7FB' : '#0F1117';
+      document.getElementById('card-value').textContent = isDark ? '#12182B' : '#FFFFFF';
+      document.getElementById('primary-value').textContent = isDark ? '#7C97FF' : '#2E5BFF';
+      document.getElementById('secondary-value').textContent = isDark ? '#1A2238' : '#FAF8F5';
+      document.getElementById('muted-value').textContent = isDark ? '#1A2238' : '#F1F3F7';
+      document.getElementById('accent-value').textContent = isDark ? '#FF8A5F' : '#FF6B35';
+      document.getElementById('border-value').textContent = isDark ? '#27324A' : '#ECECEC';
+      document.getElementById('chart1-value').textContent = isDark ? '#7C97FF' : '#2E5BFF';
+      document.getElementById('chart2-value').textContent = isDark ? '#FF8A5F' : '#FF6B35';
+      document.getElementById('chart3-value').textContent = isDark ? '#4ADE80' : '#22C55E';
+      document.getElementById('chart4-value').textContent = isDark ? '#A78BFA' : '#8B5CF6';
+      document.getElementById('chart5-value').textContent = isDark ? '#FBBF24' : '#F59E0B';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Check for saved theme preference or system preference
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('search');
+    const searchResults = document.getElementById('searchResults');
+
+    const components = [
+      { name: 'Introduction', section: 'introduction' },
+      { name: 'Colors', section: 'colors' },
+      { name: 'Typography', section: 'typography' },
+      { name: 'Spacing', section: 'spacing' },
+      { name: 'Border Radius', section: 'radii' },
+      { name: 'Shadows', section: 'shadows' },
+      { name: 'Animations', section: 'animations' },
+      { name: 'Button', section: 'button' },
+      { name: 'Badge', section: 'badge' },
+      { name: 'Healthcare Status Badges', section: 'healthcare-badges' },
+      { name: 'Input', section: 'input' },
+      { name: 'Card', section: 'card' },
+      { name: 'Alert', section: 'alert' },
+      { name: 'Avatar', section: 'avatar' },
+      { name: 'Checkbox', section: 'checkbox' },
+      { name: 'Switch', section: 'switch' },
+      { name: 'Progress', section: 'progress' },
+      { name: 'Skeleton', section: 'skeleton' },
+      { name: 'Separator', section: 'separator' },
+      { name: 'Tabs', section: 'tabs' },
+      { name: 'Table', section: 'table' },
+      { name: 'Accordion', section: 'components-full' },
+      { name: 'Alert Dialog', section: 'components-full' },
+      { name: 'Aspect Ratio', section: 'components-full' },
+      { name: 'Breadcrumb', section: 'components-full' },
+      { name: 'Calendar', section: 'components-full' },
+      { name: 'Carousel', section: 'components-full' },
+      { name: 'Chart', section: 'components-full' },
+      { name: 'Collapsible', section: 'components-full' },
+      { name: 'Command', section: 'components-full' },
+      { name: 'Context Menu', section: 'components-full' },
+      { name: 'Dialog', section: 'components-full' },
+      { name: 'Drawer', section: 'components-full' },
+      { name: 'Dropdown Menu', section: 'components-full' },
+      { name: 'Form', section: 'components-full' },
+      { name: 'Hover Card', section: 'components-full' },
+      { name: 'Input OTP', section: 'components-full' },
+      { name: 'Label', section: 'components-full' },
+      { name: 'Menubar', section: 'components-full' },
+      { name: 'Navigation Menu', section: 'components-full' },
+      { name: 'Pagination', section: 'components-full' },
+      { name: 'Popover', section: 'components-full' },
+      { name: 'Radio Group', section: 'components-full' },
+      { name: 'Resizable', section: 'components-full' },
+      { name: 'Scroll Area', section: 'components-full' },
+      { name: 'Select', section: 'components-full' },
+      { name: 'Sheet', section: 'components-full' },
+      { name: 'Sidebar', section: 'components-full' },
+      { name: 'Slider', section: 'components-full' },
+      { name: 'Sonner (Toast)', section: 'components-full' },
+      { name: 'Textarea', section: 'components-full' },
+      { name: 'Toggle', section: 'components-full' },
+      { name: 'Toggle Group', section: 'components-full' },
+      { name: 'Tooltip', section: 'components-full' },
+    ];
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      if (query.length < 2) {
+        searchResults.classList.remove('active');
+        return;
+      }
+
+      const matches = components.filter(c => c.name.toLowerCase().includes(query));
+      if (matches.length === 0) {
+        searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+      } else {
+        searchResults.innerHTML = matches.map(c => {
+          const highlighted = c.name.replace(new RegExp(query, 'gi'), match => `<mark>${match}</mark>`);
+          return `<div class="search-result-item" data-section="${c.section}">${highlighted}</div>`;
+        }).join('');
+      }
+      searchResults.classList.add('active');
+    });
+
+    searchResults.addEventListener('click', (e) => {
+      const item = e.target.closest('.search-result-item');
+      if (item && item.dataset.section) {
+        const section = document.getElementById(item.dataset.section);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth' });
+          searchResults.classList.remove('active');
+          searchInput.value = '';
+        }
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.remove('active');
+      }
+    });
+
+    // Active sidebar link on scroll
+    const sections = document.querySelectorAll('section[id], .component-section[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (window.scrollY >= sectionTop - 100) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      sidebarLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+  </script>
 </body>
 </html>
