@@ -82,6 +82,16 @@
       --status-busy: #F59E0B;
       --status-offline: #94A3B8;
 
+      /* Healthcare Foreground Colors */
+      --emergency-foreground: #FFFFFF;
+      --urgent-foreground: #FFFFFF;
+      --routine-foreground: #FFFFFF;
+      --ai-triage-foreground: #FFFFFF;
+
+      /* Gradients */
+      --gradient-text-warm: linear-gradient(115deg, #FF6B35 0%, #FB7185 35%, #8B5CF6 70%, #22C55E 100%);
+      --gradient-text-care: linear-gradient(120deg, #FF6B35 0%, #FB7185 30%, #8B5CF6 60%, #22C55E 90%);
+
       /* Typography */
       --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
       --font-display: 'Sora', 'Inter', system-ui, sans-serif;
@@ -129,6 +139,8 @@
       --muted-foreground: #B8C2D9;
       --accent: #FF8A5F;
       --accent-foreground: #08101F;
+      --destructive: #F87171;
+      --destructive-foreground: #08101F;
       --border: #27324A;
       --input: #27324A;
       --ring: #7C97FF;
@@ -1198,6 +1210,437 @@
       border-bottom: none;
     }
 
+    /* Expanded Button Styles */
+    .btn-loading {
+      position: relative;
+      color: transparent !important;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--primary-foreground);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+    }
+
+    .btn-icon.btn-sm { width: 32px; height: 32px; }
+    .btn-icon.btn-lg { width: 48px; height: 48px; }
+
+    .btn-group {
+      display: inline-flex;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .btn-group .btn {
+      border-radius: 0;
+    }
+
+    .btn-group .btn:first-child {
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    .btn-group .btn:last-child {
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Expanded Input Styles */
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+
+    .input-icon-right {
+      left: auto;
+      right: 12px;
+    }
+
+    .input-with-icon-left {
+      padding-left: 40px;
+    }
+
+    .input-with-icon-right {
+      padding-right: 40px;
+    }
+
+    .input-error {
+      border-color: var(--emergency);
+    }
+
+    .input-error:focus {
+      border-color: var(--emergency);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .input-success {
+      border-color: var(--routine);
+    }
+
+    .input-success:focus {
+      border-color: var(--routine);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    }
+
+    .input-lg {
+      height: 48px;
+      font-size: 1rem;
+      padding: 0 16px;
+    }
+
+    .input-sm {
+      height: 32px;
+      font-size: 0.75rem;
+      padding: 0 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-helper {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+
+    .form-error {
+      font-size: 0.75rem;
+      color: var(--emergency);
+      margin-top: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    /* Expanded Avatar Styles */
+    .avatar-group {
+      display: flex;
+    }
+
+    .avatar-group .avatar {
+      margin-left: -8px;
+      border: 2px solid var(--background);
+    }
+
+    .avatar-group .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-status {
+      position: relative;
+    }
+
+    .avatar-status::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--background);
+    }
+
+    .avatar-online::after { background: var(--routine); }
+    .avatar-busy::after { background: var(--urgent); }
+    .avatar-offline::after { background: var(--status-offline); }
+
+    /* Expanded Progress Styles */
+    .progress-success .progress-bar { background: var(--routine); }
+    .progress-warning .progress-bar { background: var(--urgent); }
+    .progress-danger .progress-bar { background: var(--emergency); }
+    .progress-sm { height: 4px; }
+    .progress-lg { height: 12px; }
+
+    .progress-indeterminate .progress-bar {
+      width: 50%;
+      animation: progress-indeterminate 1.5s ease-in-out infinite;
+    }
+
+    @keyframes progress-indeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    /* Expanded Switch Styles */
+    .switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .switch-label {
+      font-size: 0.875rem;
+    }
+
+    .switch-description {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+
+    .switch-sm {
+      width: 36px;
+      height: 20px;
+    }
+
+    .switch-sm::after {
+      width: 16px;
+      height: 16px;
+    }
+
+    .switch-sm.active::after {
+      transform: translateX(16px);
+    }
+
+    .switch-lg {
+      width: 52px;
+      height: 28px;
+    }
+
+    .switch-lg::after {
+      width: 24px;
+      height: 24px;
+    }
+
+    .switch-lg.active::after {
+      transform: translateX(24px);
+    }
+
+    /* Expanded Table Styles */
+    .table-striped tbody tr:nth-child(odd) td {
+      background: var(--surface);
+    }
+
+    .table-hover tbody tr:hover td {
+      background: var(--surface-2);
+    }
+
+    .table-dense td,
+    .table-dense th {
+      padding: 8px 12px;
+    }
+
+    .table-row-selected td {
+      background: rgba(46, 91, 255, 0.05);
+    }
+
+    /* Expanded Tabs Styles */
+    .tabs-pills {
+      background: var(--surface);
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      border-bottom: none;
+    }
+
+    .tabs-pills .tab {
+      border-radius: var(--radius-md);
+      border-bottom: none;
+    }
+
+    .tabs-pills .tab.active {
+      background: var(--background);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tabs-underline .tab {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-underline .tab.active {
+      border-bottom: 2px solid var(--primary);
+    }
+
+    /* Healthcare Card Styles */
+    .healthcare-card {
+      border-left: 4px solid var(--primary);
+    }
+
+    .healthcare-card-emergency {
+      border-left-color: var(--emergency);
+      background: linear-gradient(to right, var(--emergency-muted), var(--card));
+    }
+
+    .healthcare-card-urgent {
+      border-left-color: var(--urgent);
+      background: linear-gradient(to right, var(--urgent-muted), var(--card));
+    }
+
+    .healthcare-card-routine {
+      border-left-color: var(--routine);
+      background: linear-gradient(to right, var(--routine-muted), var(--card));
+    }
+
+    .pulse-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .pulse-indicator-emergency {
+      background: var(--emergency);
+      box-shadow: 0 0 0 0 var(--emergency);
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+      50% { box-shadow: 0 0 0 8px currentColor; opacity: 0.5; }
+    }
+
+    /* Card Variants */
+    .card-interactive {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-horizontal {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .card-image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    }
+
+    /* Alert Variants */
+    .alert-success {
+      border-color: var(--routine);
+      background: var(--routine-muted);
+    }
+
+    .alert-warning {
+      border-color: var(--urgent);
+      background: var(--urgent-muted);
+    }
+
+    .alert-info {
+      border-color: var(--primary);
+      background: var(--brand-blue-soft);
+    }
+
+    .alert-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      opacity: 0.5;
+    }
+
+    .alert-close:hover {
+      opacity: 1;
+    }
+
+    /* Badge Variants */
+    .badge-sm {
+      font-size: 0.625rem;
+      padding: 2px 6px;
+    }
+
+    .badge-lg {
+      font-size: 0.875rem;
+      padding: 4px 12px;
+    }
+
+    .badge-dot {
+      padding-left: 8px;
+      position: relative;
+    }
+
+    .badge-dot::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge-removable {
+      padding-right: 24px;
+      position: relative;
+    }
+
+    .badge-remove {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+      line-height: 1;
+      opacity: 0.7;
+    }
+
+    .badge-remove:hover {
+      opacity: 1;
+    }
+
+    /* Responsive Preview */
+    .responsive-preview {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius-xl);
+      margin-bottom: 16px;
+    }
+
+    .responsive-frame {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .responsive-desktop { max-width: 100%; }
+    .responsive-tablet { max-width: 768px; }
+    .responsive-mobile { max-width: 375px; }
+
     /* ========================================
        RESPONSIVE
        ======================================== */
@@ -1292,12 +1735,15 @@
         <a href="#radii" class="sidebar-link">Border Radius</a>
         <a href="#shadows" class="sidebar-link">Shadows</a>
         <a href="#animations" class="sidebar-link">Animations</a>
+        <a href="#breakpoints" class="sidebar-link">Breakpoints</a>
+        <a href="#z-index" class="sidebar-link">Z-Index</a>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-title">Components</div>
         <a href="#button" class="sidebar-link">Button</a>
         <a href="#badge" class="sidebar-link">Badge</a>
         <a href="#input" class="sidebar-link">Input</a>
+        <a href="#textarea" class="sidebar-link">Textarea</a>
         <a href="#card" class="sidebar-link">Card</a>
         <a href="#alert" class="sidebar-link">Alert</a>
         <a href="#avatar" class="sidebar-link">Avatar</a>
@@ -1308,6 +1754,8 @@
         <a href="#separator" class="sidebar-link">Separator</a>
         <a href="#tabs" class="sidebar-link">Tabs</a>
         <a href="#table" class="sidebar-link">Table</a>
+        <a href="#healthcare-examples" class="sidebar-link">Healthcare Examples</a>
+        <a href="#form-example" class="sidebar-link">Form Example</a>
       </div>
       <div class="sidebar-section">
         <div class="sidebar-title">Healthcare</div>
@@ -1329,16 +1777,16 @@
                 <div class="stat-label">Components</div>
               </div>
               <div class="stat-card">
-                <div class="stat-value">150+</div>
+                <div class="stat-value">175+</div>
                 <div class="stat-label">Design Tokens</div>
               </div>
               <div class="stat-card">
                 <div class="stat-value">2</div>
-                <div class="stat-label">Theme Support</div>
+                <div class="stat-label">Themes (Light/Dark)</div>
               </div>
               <div class="stat-card">
-                <div class="stat-value">v2.0</div>
-                <div class="stat-label">Version</div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Healthcare Colors</div>
               </div>
             </div>
           </div>
@@ -1702,6 +2150,61 @@
             </div>
           </div>
         </div>
+
+        <!-- Status Colors -->
+        <div class="subsection">
+          <h2 class="subsection-title">Status Colors</h2>
+          <p style="margin-bottom: 16px; color: var(--muted-foreground);">
+            Status indicators for user presence and availability states.
+          </p>
+          <div class="color-grid">
+            <div class="color-card">
+              <div class="color-swatch" style="background: #22C55E;"></div>
+              <div class="color-info">
+                <div class="color-name">online</div>
+                <div class="color-value">#22C55E</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #F59E0B;"></div>
+              <div class="color-info">
+                <div class="color-name">busy</div>
+                <div class="color-value">#F59E0B</div>
+              </div>
+            </div>
+            <div class="color-card">
+              <div class="color-swatch" style="background: #94A3B8;"></div>
+              <div class="color-info">
+                <div class="color-name">offline</div>
+                <div class="color-value">#94A3B8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradients -->
+        <div class="subsection">
+          <h2 class="subsection-title">Gradients</h2>
+          <p style="margin-bottom: 16px; color: var(--muted-foreground);">
+            Brand gradients for text and decorative elements.
+          </p>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div>
+                <div style="font-size: 0.875rem; margin-bottom: 8px; color: var(--muted-foreground);">text-gradient-warm</div>
+                <div style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-display); background: linear-gradient(115deg, #FF6B35 0%, #FB7185 35%, #8B5CF6 70%, #22C55E 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                  Healthcare Made Simple
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.875rem; margin-bottom: 8px; color: var(--muted-foreground);">text-gradient-care</div>
+                <div style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-display); background: linear-gradient(120deg, #FF6B35 0%, #FB7185 30%, #8B5CF6 60%, #22C55E 90%); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                  AI-Powered Care
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Typography -->
@@ -1816,6 +2319,68 @@
             <div style="font-weight: 700; margin-bottom: 12px;">Bold (700) — The quick brown fox</div>
             <div style="font-weight: 800; margin-bottom: 12px;">Extra Bold (800) — The quick brown fox</div>
             <div style="font-weight: 900;">Black (900) — The quick brown fox</div>
+          </div>
+        </div>
+
+        <!-- Line Heights -->
+        <div class="subsection">
+          <h2 class="subsection-title">Line Heights</h2>
+          <div class="typography-sample">
+            <div style="line-height: 1; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">none (1)</div>
+              <div style="line-height: 1;">Tight line height for headings</div>
+            </div>
+            <div style="line-height: 1.25; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">tight (1.25)</div>
+              <div style="line-height: 1.25;">Compact line height for titles</div>
+            </div>
+            <div style="line-height: 1.375; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">snug (1.375)</div>
+              <div style="line-height: 1.375;">Comfortable for short text</div>
+            </div>
+            <div style="line-height: 1.5; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">normal (1.5)</div>
+              <div style="line-height: 1.5;">Default for body text content</div>
+            </div>
+            <div style="line-height: 1.625; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">relaxed (1.625)</div>
+              <div style="line-height: 1.625;">Comfortable for longer paragraphs</div>
+            </div>
+            <div style="line-height: 2; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">loose (2)</div>
+              <div style="line-height: 2;">Spacious for extended reading</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Letter Spacing -->
+        <div class="subsection">
+          <h2 class="subsection-title">Letter Spacing</h2>
+          <div class="typography-sample">
+            <div style="letter-spacing: -0.05em; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">tighter (-0.05em)</div>
+              <div>Tightly spaced for large headlines</div>
+            </div>
+            <div style="letter-spacing: -0.02em; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">tight (-0.02em)</div>
+              <div>Slightly condensed for headings</div>
+            </div>
+            <div style="letter-spacing: 0em; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">normal (0em)</div>
+              <div>Default spacing for body text</div>
+            </div>
+            <div style="letter-spacing: 0.025em; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">wide (0.025em)</div>
+              <div>Expanded for small text or labels</div>
+            </div>
+            <div style="letter-spacing: 0.05em; margin-bottom: 12px; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">wider (0.05em)</div>
+              <div>Wide spacing for buttons or badges</div>
+            </div>
+            <div style="letter-spacing: 0.1em; padding: 8px; background: var(--surface); border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 4px;">widest (0.1em)</div>
+              <div>Very wide for decorative purposes</div>
+            </div>
           </div>
         </div>
       </section>
@@ -2047,6 +2612,143 @@
         </div>
       </section>
 
+      <!-- Breakpoints -->
+      <section class="section" id="breakpoints">
+        <h1 class="section-title">Breakpoints</h1>
+        <p class="section-description">
+          Responsive breakpoint tokens for layout adaptation across device sizes.
+        </p>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Min Width</th>
+                <th>Typical Device</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>xs</code></td>
+                <td>320px</td>
+                <td>Small phones</td>
+              </tr>
+              <tr>
+                <td><code>sm</code></td>
+                <td>480px</td>
+                <td>Large phones</td>
+              </tr>
+              <tr>
+                <td><code>md</code></td>
+                <td>768px</td>
+                <td>Tablets</td>
+              </tr>
+              <tr>
+                <td><code>lg</code></td>
+                <td>992px</td>
+                <td>Small laptops</td>
+              </tr>
+              <tr>
+                <td><code>xl</code></td>
+                <td>1280px</td>
+                <td>Desktops</td>
+              </tr>
+              <tr>
+                <td><code>2xl</code></td>
+                <td>1536px</td>
+                <td>Large desktops</td>
+              </tr>
+              <tr>
+                <td><code>3xl</code></td>
+                <td>1920px</td>
+                <td>4K screens</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Z-Index -->
+      <section class="section" id="z-index">
+        <h1 class="section-title">Z-Index</h1>
+        <p class="section-description">
+          Z-index scale for consistent layering and stacking contexts.
+        </p>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>hide</code></td>
+                <td>-1</td>
+                <td>Hidden behind base layer</td>
+              </tr>
+              <tr>
+                <td><code>base</code></td>
+                <td>0</td>
+                <td>Default layer</td>
+              </tr>
+              <tr>
+                <td><code>dropdown</code></td>
+                <td>10</td>
+                <td>Dropdown menus</td>
+              </tr>
+              <tr>
+                <td><code>sticky</code></td>
+                <td>20</td>
+                <td>Sticky headers</td>
+              </tr>
+              <tr>
+                <td><code>fixed</code></td>
+                <td>30</td>
+                <td>Fixed position elements</td>
+              </tr>
+              <tr>
+                <td><code>modal-backdrop</code></td>
+                <td>40</td>
+                <td>Modal overlay backgrounds</td>
+              </tr>
+              <tr>
+                <td><code>modal</code></td>
+                <td>50</td>
+                <td>Modal dialogs</td>
+              </tr>
+              <tr>
+                <td><code>popover</code></td>
+                <td>60</td>
+                <td>Popover menus</td>
+              </tr>
+              <tr>
+                <td><code>tooltip</code></td>
+                <td>70</td>
+                <td>Tooltips</td>
+              </tr>
+              <tr>
+                <td><code>toast</code></td>
+                <td>80</td>
+                <td>Toast notifications</td>
+              </tr>
+              <tr>
+                <td><code>top</code></td>
+                <td>90</td>
+                <td>Highest priority UI</td>
+              </tr>
+              <tr>
+                <td><code>max</code></td>
+                <td>999</td>
+                <td>Absolute maximum</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- Button Component -->
       <section class="component-section" id="button">
         <div class="component-header">
@@ -2091,6 +2793,48 @@
             </div>
           </div>
         </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">With Icons</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div class="preview-row">
+                <button class="btn btn-default">← Left Icon</button>
+                <button class="btn btn-default">Right Icon →</button>
+                <button class="btn btn-outline btn-icon">♥</button>
+                <button class="btn btn-default btn-icon">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Loading State</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <button class="btn btn-default btn-loading">Loading</button>
+              <button class="btn btn-secondary btn-loading">Loading</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Full Width</h2>
+          <div class="preview-card">
+            <button class="btn btn-default btn-full">Full Width Button</button>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Button Group</h2>
+          <div class="preview-card">
+            <div class="btn-group">
+              <button class="btn btn-outline">Left</button>
+              <button class="btn btn-outline">Center</button>
+              <button class="btn btn-outline">Right</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Badge Component -->
@@ -2110,6 +2854,38 @@
               <span class="badge badge-secondary">Secondary</span>
               <span class="badge badge-destructive">Destructive</span>
               <span class="badge badge-outline">Outline</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Sizes</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <span class="badge badge-default badge-sm">Small</span>
+              <span class="badge badge-default">Default</span>
+              <span class="badge badge-default badge-lg">Large</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">With Dot Indicator</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <span class="badge badge-default badge-dot">New</span>
+              <span class="badge badge-emergency badge-dot">Alert</span>
+              <span class="badge badge-routine badge-dot">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Removable</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <span class="badge badge-default badge-removable">Tag <button class="badge-remove">×</button></span>
+              <span class="badge badge-secondary badge-removable">Filter <button class="badge-remove">×</button></span>
             </div>
           </div>
         </div>
@@ -2162,6 +2938,77 @@
             </div>
           </div>
         </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Validation States</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div class="form-group">
+                <input type="text" class="input input-error" placeholder="Error state">
+                <p class="form-error">This field is required</p>
+              </div>
+              <div class="form-group">
+                <input type="text" class="input input-success" placeholder="Success state">
+                <p class="form-helper" style="color: var(--routine);">Looks good!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">With Labels</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="input" placeholder="you@example.com">
+                <p class="form-helper">We'll never share your email.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Password <span style="color: var(--emergency);">*</span></label>
+                <input type="password" class="input" placeholder="••••••••">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Sizes</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <input type="text" class="input input-sm" placeholder="Small input">
+              <input type="text" class="input" placeholder="Default input">
+              <input type="text" class="input input-lg" placeholder="Large input">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Textarea Component -->
+      <section class="component-section" id="textarea">
+        <div class="component-header">
+          <h1 class="component-title">Textarea</h1>
+        </div>
+        <p class="component-description">
+          Multi-line text input for longer content.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Default</h2>
+          <div class="preview-card">
+            <textarea class="input" style="min-height: 80px; resize: vertical;" placeholder="Enter your message"></textarea>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">States</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <textarea class="input" style="min-height: 80px;" placeholder="Default textarea"></textarea>
+              <textarea class="input" style="min-height: 80px;" placeholder="Disabled textarea" disabled></textarea>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Card Component -->
@@ -2191,6 +3038,32 @@
             </div>
           </div>
         </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Interactive Card</h2>
+          <div class="preview-card" style="padding: 0;">
+            <div class="card card-interactive">
+              <div class="card-header">
+                <h3 class="card-title">Hoverable Card</h3>
+                <p class="card-description">Hover to see the interaction</p>
+              </div>
+              <div class="card-content">
+                <p>This card has a hover effect that lifts it slightly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Card with Header Only</h2>
+          <div class="preview-card" style="padding: 0;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Simple Header Card</h3>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Alert Component -->
@@ -2210,10 +3083,33 @@
                 <div class="alert-title">Default Alert</div>
                 <div class="alert-description">This is a default alert message.</div>
               </div>
+              <div class="alert alert-success">
+                <div class="alert-title">✓ Success</div>
+                <div class="alert-description">Your changes have been saved successfully.</div>
+              </div>
+              <div class="alert alert-warning">
+                <div class="alert-title">⚠ Warning</div>
+                <div class="alert-description">This action cannot be undone.</div>
+              </div>
+              <div class="alert alert-info">
+                <div class="alert-title">ℹ Information</div>
+                <div class="alert-description">A new version is available for download.</div>
+              </div>
               <div class="alert alert-destructive">
-                <div class="alert-title">Error</div>
+                <div class="alert-title">✕ Error</div>
                 <div class="alert-description">Something went wrong. Please try again.</div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">With Close Button</h2>
+          <div class="preview-card">
+            <div class="alert" style="position: relative; padding-right: 40px;">
+              <div class="alert-title">Dismissible Alert</div>
+              <div class="alert-description">Click the X to dismiss this alert.</div>
+              <button class="alert-close">×</button>
             </div>
           </div>
         </div>
@@ -2236,6 +3132,29 @@
               <div class="avatar avatar-md">JD</div>
               <div class="avatar avatar-lg">JD</div>
               <div class="avatar avatar-xl">JD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">With Status Indicator</h2>
+          <div class="preview-card">
+            <div class="preview-row">
+              <div class="avatar avatar-md avatar-status avatar-online">JD</div>
+              <div class="avatar avatar-md avatar-status avatar-busy">AB</div>
+              <div class="avatar avatar-md avatar-status avatar-offline">CD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Avatar Group</h2>
+          <div class="preview-card">
+            <div class="avatar-group">
+              <div class="avatar avatar-md" style="background: var(--primary);">JD</div>
+              <div class="avatar avatar-md" style="background: var(--accent);">AB</div>
+              <div class="avatar avatar-md" style="background: var(--ai-triage);">CD</div>
+              <div class="avatar avatar-md" style="background: var(--muted);">+3</div>
             </div>
           </div>
         </div>
@@ -2313,6 +3232,57 @@
             </div>
           </div>
         </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Colors</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Primary</div>
+                <div class="progress"><div class="progress-bar" style="width: 60%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Success</div>
+                <div class="progress progress-success"><div class="progress-bar" style="width: 80%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Warning</div>
+                <div class="progress progress-warning"><div class="progress-bar" style="width: 45%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Danger</div>
+                <div class="progress progress-danger"><div class="progress-bar" style="width: 30%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Sizes</h2>
+          <div class="preview-card">
+            <div class="preview-stack">
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Small</div>
+                <div class="progress progress-sm"><div class="progress-bar" style="width: 50%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Default</div>
+                <div class="progress"><div class="progress-bar" style="width: 50%;"></div></div>
+              </div>
+              <div>
+                <div style="margin-bottom: 8px; font-size: 0.875rem;">Large</div>
+                <div class="progress progress-lg"><div class="progress-bar" style="width: 50%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Indeterminate</h2>
+          <div class="preview-card">
+            <div class="progress progress-indeterminate"><div class="progress-bar"></div></div>
+          </div>
+        </div>
       </section>
 
       <!-- Skeleton Component -->
@@ -2375,6 +3345,28 @@
             <div style="padding: 24px 0;">Tab content area</div>
           </div>
         </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Pills Variant</h2>
+          <div class="preview-card">
+            <div class="tabs tabs-pills">
+              <button class="tab active">Overview</button>
+              <button class="tab">Analytics</button>
+              <button class="tab">Reports</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Underline Variant</h2>
+          <div class="preview-card">
+            <div class="tabs tabs-underline">
+              <button class="tab active">Dashboard</button>
+              <button class="tab">Projects</button>
+              <button class="tab">Team</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Table Component -->
@@ -2417,6 +3409,293 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Striped Rows</h2>
+          <div class="preview-card">
+            <div class="table-wrapper">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sarah Johnson</td>
+                    <td>Cardiology</td>
+                    <td><span class="badge badge-routine">Stable</span></td>
+                  </tr>
+                  <tr>
+                    <td>Michael Chen</td>
+                    <td>Emergency</td>
+                    <td><span class="badge badge-emergency">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td>Emily Davis</td>
+                    <td>Orthopedics</td>
+                    <td><span class="badge badge-urgent">Observation</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Hoverable Rows</h2>
+          <div class="preview-card">
+            <div class="table-wrapper">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Aspirin</td>
+                    <td>81mg</td>
+                    <td>Once daily</td>
+                  </tr>
+                  <tr>
+                    <td>Metformin</td>
+                    <td>500mg</td>
+                    <td>Twice daily</td>
+                  </tr>
+                  <tr>
+                    <td>Lisinopril</td>
+                    <td>10mg</td>
+                    <td>Once daily</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Dense Table</h2>
+          <div class="preview-card">
+            <div class="table-wrapper">
+              <table class="table table-dense">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Event</th>
+                    <th>User</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>10:30 AM</td>
+                    <td>Appointment created</td>
+                    <td>Dr. Smith</td>
+                  </tr>
+                  <tr>
+                    <td>10:15 AM</td>
+                    <td>Lab results uploaded</td>
+                    <td>System</td>
+                  </tr>
+                  <tr>
+                    <td>09:45 AM</td>
+                    <td>Patient checked in</td>
+                    <td>Reception</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Healthcare Examples -->
+      <section class="section" id="healthcare-examples">
+        <h1 class="section-title">Healthcare Examples</h1>
+        <p class="section-description">
+          Real-world examples showing how components are used in healthcare contexts.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Patient Cards</h2>
+          <div class="preview-card">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+              <div class="card healthcare-card healthcare-card-emergency">
+                <div class="card-content">
+                  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <div class="avatar avatar-md" style="background: var(--emergency);">MJ</div>
+                    <div>
+                      <div style="font-weight: 600;">Maria Johnson</div>
+                      <div style="font-size: 0.75rem; color: var(--muted-foreground);">ID: #4521</div>
+                    </div>
+                    <span class="badge badge-emergency" style="margin-left: auto;">Critical</span>
+                  </div>
+                  <div style="font-size: 0.875rem;">
+                    <div style="margin-bottom: 4px;"><strong>Department:</strong> Emergency</div>
+                    <div><strong>Room:</strong> ER-12</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card healthcare-card healthcare-card-routine">
+                <div class="card-content">
+                  <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <div class="avatar avatar-md" style="background: var(--routine);">TC</div>
+                    <div>
+                      <div style="font-weight: 600;">Thomas Chen</div>
+                      <div style="font-size: 0.75rem; color: var(--muted-foreground);">ID: #3892</div>
+                    </div>
+                    <span class="badge badge-routine" style="margin-left: auto;">Stable</span>
+                  </div>
+                  <div style="font-size: 0.875rem;">
+                    <div style="margin-bottom: 4px;"><strong>Department:</strong> General Ward</div>
+                    <div><strong>Room:</strong> 302-A</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Appointment Card</h2>
+          <div class="preview-card">
+            <div class="card">
+              <div class="card-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h3 class="card-title">Upcoming Appointment</h3>
+                  <span class="badge badge-urgent">Tomorrow</span>
+                </div>
+              </div>
+              <div class="card-content">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                  <div class="avatar avatar-lg" style="background: var(--primary);">DS</div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 1.125rem;">Dr. Sarah Williams</div>
+                    <div style="color: var(--muted-foreground);">Cardiologist</div>
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.875rem;">
+                  <div>
+                    <div style="color: var(--muted-foreground);">Date</div>
+                    <div style="font-weight: 500;">June 28, 2026</div>
+                  </div>
+                  <div>
+                    <div style="color: var(--muted-foreground);">Time</div>
+                    <div style="font-weight: 500;">10:30 AM</div>
+                  </div>
+                  <div>
+                    <div style="color: var(--muted-foreground);">Location</div>
+                    <div style="font-weight: 500;">Medical Center, Floor 3</div>
+                  </div>
+                  <div>
+                    <div style="color: var(--muted-foreground);">Duration</div>
+                    <div style="font-weight: 500;">30 minutes</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button class="btn btn-outline btn-sm">Reschedule</button>
+                <button class="btn btn-default btn-sm">View Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Status Indicators</h2>
+          <div class="preview-card">
+            <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="pulse-indicator pulse-indicator-emergency"></span>
+                <span>Emergency - Critical</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="pulse-indicator" style="background: var(--urgent);"></span>
+                <span>Urgent - Needs Attention</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="pulse-indicator" style="background: var(--routine);"></span>
+                <span>Routine - Normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Medical Alert Card</h2>
+          <div class="preview-card">
+            <div class="alert alert-warning" style="border-left: 4px solid var(--urgent);">
+              <div class="alert-title" style="display: flex; align-items: center; gap: 8px;">
+                <span class="badge badge-emergency badge-sm">ALLERGY</span>
+                Penicillin
+              </div>
+              <div class="alert-description">
+                Patient has a documented severe allergic reaction to penicillin and related antibiotics.
+                Alternative medications required.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Example -->
+      <section class="section" id="form-example">
+        <h1 class="section-title">Form Example</h1>
+        <p class="section-description">
+          Complete form with validation states and various input types.
+        </p>
+
+        <div class="subsection">
+          <h2 class="subsection-title">Patient Registration Form</h2>
+          <div class="preview-card" style="max-width: 500px;">
+            <form onsubmit="return false;">
+              <div class="form-group">
+                <label class="form-label">Full Name <span style="color: var(--emergency);">*</span></label>
+                <input type="text" class="input" placeholder="Enter patient's full name">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="input input-error" placeholder="patient@example.com" value="invalid-email">
+                <p class="form-error">Please enter a valid email address</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Phone Number <span style="color: var(--emergency);">*</span></label>
+                <input type="tel" class="input input-success" placeholder="+1 (555) 000-0000" value="+1 (555) 123-4567">
+                <p class="form-helper" style="color: var(--routine);">Valid phone number</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Date of Birth <span style="color: var(--emergency);">*</span></label>
+                <input type="date" class="input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Medical Notes</label>
+                <textarea class="input" style="min-height: 80px;" placeholder="Enter any relevant medical history or notes..."></textarea>
+                <p class="form-helper">Optional: Add allergies, conditions, or medications</p>
+              </div>
+
+              <div class="form-group">
+                <div class="checkbox-wrapper">
+                  <input type="checkbox" class="checkbox" id="consent">
+                  <label for="consent" style="font-size: 0.875rem;">I consent to the processing of my personal health information</label>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button type="button" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-default">Register Patient</button>
+              </div>
+            </form>
           </div>
         </div>
       </section>
@@ -2528,6 +3807,7 @@
 
     function updateColorValues(theme) {
       const isDark = theme === 'dark';
+      // Light/Dark values from design tokens
       document.getElementById('bg-value').textContent = isDark ? '#0B1020' : '#FFFFFF';
       document.getElementById('fg-value').textContent = isDark ? '#F5F7FB' : '#0F1117';
       document.getElementById('card-value').textContent = isDark ? '#12182B' : '#FFFFFF';
@@ -2536,6 +3816,7 @@
       document.getElementById('muted-value').textContent = isDark ? '#1A2238' : '#F1F3F7';
       document.getElementById('accent-value').textContent = isDark ? '#FF8A5F' : '#FF6B35';
       document.getElementById('border-value').textContent = isDark ? '#27324A' : '#ECECEC';
+      // Chart colors also change in dark mode
       document.getElementById('chart1-value').textContent = isDark ? '#7C97FF' : '#2E5BFF';
       document.getElementById('chart2-value').textContent = isDark ? '#FF8A5F' : '#FF6B35';
       document.getElementById('chart3-value').textContent = isDark ? '#4ADE80' : '#22C55E';
@@ -2568,10 +3849,13 @@
       { name: 'Border Radius', section: 'radii' },
       { name: 'Shadows', section: 'shadows' },
       { name: 'Animations', section: 'animations' },
+      { name: 'Breakpoints', section: 'breakpoints' },
+      { name: 'Z-Index', section: 'z-index' },
       { name: 'Button', section: 'button' },
       { name: 'Badge', section: 'badge' },
       { name: 'Healthcare Status Badges', section: 'healthcare-badges' },
       { name: 'Input', section: 'input' },
+      { name: 'Textarea', section: 'textarea' },
       { name: 'Card', section: 'card' },
       { name: 'Alert', section: 'alert' },
       { name: 'Avatar', section: 'avatar' },
@@ -2611,7 +3895,6 @@
       { name: 'Sidebar', section: 'components-full' },
       { name: 'Slider', section: 'components-full' },
       { name: 'Sonner (Toast)', section: 'components-full' },
-      { name: 'Textarea', section: 'components-full' },
       { name: 'Toggle', section: 'components-full' },
       { name: 'Toggle Group', section: 'components-full' },
       { name: 'Tooltip', section: 'components-full' },
